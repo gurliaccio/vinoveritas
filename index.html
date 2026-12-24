@@ -602,16 +602,23 @@ class Component extends DCLogic {
     const LOCAL_STORES = [
       { label: "Tower Beer, Wine & Spirits", google: "Tower Beer Wine & Spirits Atlanta" },
       { label: "Giant Package, Toco Hills", google: "Toco Giant Package Store Atlanta" },
-      { label: "Kroger", url: (q) => "https://www.kroger.com/search?query=" + q },
-      { label: "Publix", url: (q) => "https://www.publix.com/search?searchTerm=" + q },
       { label: "Total Wine", url: (q) => "https://www.totalwine.com/search/all?text=" + q }
     ];
+    // Kroger shows only for wines found listed on kroger.com. Stock and price still vary by store.
+    const KROGER_LISTED = {
+      "Decoy California Chardonnay": "https://www.kroger.com/p/decoy-chardonnay-white-wine/0066957601924",
+      "Cline Viognier": "https://www.kroger.com/p/cline-viognier-california-white-wine/0009865218002",
+      "William Hill Chardonnay 2024": "https://www.kroger.com/p/william-hill-estate-chardonnay-north-coast-california-white-wine/0008500002159",
+      "Pine Ridge Chenin Blanc + Viognier": "https://www.kroger.com/search?query=Pine%20Ridge%20Chenin%20Blanc"
+    };
     const localLinks = (name) => {
       const q = encodeURIComponent(name);
-      return LOCAL_STORES.map((s) => ({
+      const out = LOCAL_STORES.map((s) => ({
         label: s.label,
         href: s.url ? s.url(q) : "https://www.google.com/search?q=" + encodeURIComponent(name + " " + s.google + " " + LOCAL_ZIP)
       }));
+      if (KROGER_LISTED[name]) out.splice(2, 0, { label: "Kroger", href: KROGER_LISTED[name] });
+      return out;
     };
     const shopLinks = (name) => {
       const q = encodeURIComponent(name + " wine");
