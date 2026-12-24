@@ -338,11 +338,22 @@ button{-webkit-tap-highlight-color:transparent}
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{factors}}" as="f" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: stretch; gap: 8px">
 <button type="button" aria-pressed="{{f.on}}" onClick="{{f.toggle}}" style="{{f.style}}">
 <span style="{{f.boxStyle}}"></span>
 <span style="flex: 1; text-align: left">{{f.label}}</span>
 <span style="font-weight: 600">{{f.pts}}</span>
 </button>
+<button type="button" aria-expanded="{{f.tipOpen}}" aria-label="{{f.tipLabel}}" onClick="{{f.tipToggle}}" style="{{f.tipStyle}}">i</button>
+</div>
+<sc-if value="{{f.tipOpen}}" hint-placeholder-val="{{false}}">
+<div style="box-sizing: border-box; background: #FBF1F2; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #372E2F">
+<p style="margin: 0"><strong style="font-weight: 600; margin-right: 5px">What it means.</strong> {{f.what}}</p>
+<p style="margin: 0"><strong style="font-weight: 600; margin-right: 5px">Why it matters.</strong> {{f.why}}</p>
+</div>
+</sc-if>
+</div>
 </sc-for>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; box-sizing: border-box; background: #FBE1E5; color: #5C1F31; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
@@ -375,12 +386,23 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{factors}}" as="f" hint-placeholder-count="7">
+<sc-for list="{{factorsModal}}" as="f" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: stretch; gap: 8px">
 <button type="button" aria-pressed="{{f.on}}" onClick="{{f.toggle}}" style="{{f.style}}">
 <span style="{{f.boxStyle}}"></span>
 <span style="flex: 1; text-align: left">{{f.label}}</span>
 <span style="font-weight: 600">{{f.pts}}</span>
 </button>
+<button type="button" aria-expanded="{{f.tipOpen}}" aria-label="{{f.tipLabel}}" onClick="{{f.tipToggle}}" style="{{f.tipStyle}}">i</button>
+</div>
+<sc-if value="{{f.tipOpen}}" hint-placeholder-val="{{false}}">
+<div style="box-sizing: border-box; background: #FBF1F2; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #372E2F">
+<p style="margin: 0"><strong style="font-weight: 600; margin-right: 5px">What it means.</strong> {{f.what}}</p>
+<p style="margin: 0"><strong style="font-weight: 600; margin-right: 5px">Why it matters.</strong> {{f.why}}</p>
+</div>
+</sc-if>
+</div>
 </sc-for>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; box-sizing: border-box; background: #FBE1E5; color: #5C1F31; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
@@ -901,25 +923,68 @@ class Component extends DCLogic {
       { id: "abvHigh", label: "Alcohol above 14.5%", pts: -1 }
     ];
 
+    const TIPS = {
+      steel: {
+        what: "The wine was fermented or aged in stainless steel, concrete, or old barrels that add no flavor of their own.",
+        why: "Nothing masks the fruit, so you taste the grape and the place: clean, bright, mineral. Neyers 304 and Diatom, both loved, are made this way. It carries the biggest weight (+2) because it is the clearest sign of your style."
+      },
+      lees: {
+        what: "Lees are the spent yeast cells left in the tank after fermentation. Resting the wine on them for months is called sur lie aging.",
+        why: "It adds a creamy, savory texture and body without any oak or buttery flavor. That gives a lean wine some richness, which is why many crisp whites you love have it."
+      },
+      abvLow: {
+        what: "Alcohol by volume is 13.5% or lower. It is printed on the label.",
+        why: "Lower alcohol usually means grapes picked earlier, so the wine tastes fresher and lighter, with less heat on the finish. Most of your loved wines sit around 12 to 13.5%."
+      },
+      acid: {
+        what: "Total acidity of about 5.5 grams per liter or more. Producers often list it (as TA) on the tech sheet.",
+        why: "Acidity is what makes a wine taste crisp and mouthwatering. Low-acid wines taste soft and flat. The soft Chardonnays you did not like are described as low in acidity."
+      },
+      aroma: {
+        what: "The wine smells of flowers, citrus or stone fruit, but tastes dry rather than sweet.",
+        why: "Aromatic grapes such as Viognier and Gewürztraminer are your biggest group of loved wines. The perfume without sugar is the pattern."
+      },
+      oak: {
+        what: "The wine spent time in lots of new oak barrels, and went through full malolactic fermentation, which turns tart malic acid into softer lactic acid and creates buttery flavors.",
+        why: "This gives vanilla, toast and butter. It is the common thread in the wines you did not like (Sutter Home, Barefoot, Butter), so it carries the heaviest penalty (−2)."
+      },
+      abvHigh: {
+        what: "Alcohol by volume above 14.5%.",
+        why: "Higher alcohol makes a wine feel heavier and warmer, and can read as sweet. Butter, at 14.8%, is an example. The line sits above 14.5% because Cline (14.5%) and Neyers (14.1%) are loved."
+      }
+    };
+    const tipState = s.tip || {};
     let score = 0;
-    const factors = FACTORS.map((f) => {
+    const buildFactors = (ctx) => FACTORS.map((f) => {
       const on = !!picks[f.id];
-      if (on) score += f.pts;
+      if (on && ctx === "p") score += f.pts;
       const neg = f.pts < 0;
       const hue = lt(neg ? "#B3261E" : accent);
+      const tkey = ctx + "|" + f.id;
+      const tipOpen = !!tipState[tkey];
       return {
         label: f.label,
         pts: (f.pts > 0 ? "+" : "−") + Math.abs(f.pts),
         on: on,
         style:
-          "display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:52px;padding:0 18px;border-radius:12px;cursor:pointer;font:500 15px Roboto,Inter,system-ui,sans-serif;color:" +
+          "display:flex;align-items:center;gap:14px;box-sizing:border-box;flex:1;min-width:0;min-height:52px;padding:0 18px;border-radius:12px;cursor:pointer;font:500 15px Roboto,Inter,system-ui,sans-serif;color:" +
           INK + ";background:" + (on ? "#F4E4E6" : "transparent") + ";border:1px solid " + (on ? hue : LINE),
         boxStyle:
           "flex:none;width:18px;height:18px;border-radius:5px;box-sizing:border-box;border:2px solid " +
           hue + ";background:" + (on ? hue : "transparent"),
-        toggle: () => this.setState({ picks: { ...picks, [f.id]: !picks[f.id] } })
+        toggle: () => this.setState({ picks: { ...picks, [f.id]: !picks[f.id] } }),
+        tipOpen: tipOpen,
+        tipLabel: (tipOpen ? "Hide" : "Show") + " what \"" + f.label + "\" means",
+        tipToggle: () => this.setState({ tip: { ...tipState, [tkey]: !tipOpen } }),
+        tipStyle:
+          "flex:none;width:36px;height:36px;border-radius:18px;box-sizing:border-box;cursor:pointer;font:600 15px Roboto,Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;border:1px solid #9D8F91;" +
+          (tipOpen ? "background:#F4E4E6;color:#4F3A3E" : "background:transparent;color:#524345"),
+        what: TIPS[f.id].what,
+        why: TIPS[f.id].why
       };
     });
+    const factors = buildFactors("p");
+    const factorsModal = buildFactors("m");
 
     let verdict = "Probably not";
     let note = "Few of the traits that run through your loved wines. Worth a taste only if the price or story appeals.";
@@ -971,6 +1036,7 @@ class Component extends DCLogic {
       laneTitle: laneOpen ? lanes[laneSel].name : "",
       laneCount: laneList.length + (laneList.length === 1 ? " wine" : " wines"),
       factors: factors,
+      factorsModal: factorsModal,
       scoreText: (score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score),
       verdict: verdict,
       note: note,
