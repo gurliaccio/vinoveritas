@@ -148,6 +148,14 @@ button{-webkit-tap-highlight-color:transparent}
 </sc-for>
 </div>
 </div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: #75565C">{{w.localLabel}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{w.local}}" as="s" hint-placeholder-count="5">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</div>
+</div>
 
 <div role="group" aria-label="Change rating" style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{w.rate}}" as="b" hint-placeholder-count="3">
@@ -568,6 +576,22 @@ class Component extends DCLogic {
     const dislikedCards = WINES.filter((w) => w.r === "disliked").map((w) => ({
       name: w.name, place: w.place, facts: w.facts || "", notes: w.notes || "", rate: rateBtns(w), ...openProps(w)
     }));
+    // Change the ZIP and stores here when you move. Each store opens a search for the wine.
+    const LOCAL_ZIP = "30033";
+    const LOCAL_STORES = [
+      { label: "Tower Beer, Wine & Spirits", google: "Tower Beer Wine & Spirits Atlanta" },
+      { label: "Giant Package, Toco Hills", google: "Toco Giant Package Store Atlanta" },
+      { label: "Kroger", url: (q) => "https://www.kroger.com/search?query=" + q },
+      { label: "Publix", url: (q) => "https://www.publix.com/search?searchTerm=" + q },
+      { label: "Total Wine", url: (q) => "https://www.totalwine.com/search/all?text=" + q }
+    ];
+    const localLinks = (name) => {
+      const q = encodeURIComponent(name);
+      return LOCAL_STORES.map((s) => ({
+        label: s.label,
+        href: s.url ? s.url(q) : "https://www.google.com/search?q=" + encodeURIComponent(name + " " + s.google + " " + LOCAL_ZIP)
+      }));
+    };
     const shopLinks = (name) => {
       const q = encodeURIComponent(name + " wine");
       return [
@@ -586,6 +610,8 @@ class Component extends DCLogic {
       dot: dotStyle(lanes[w.lane].color, w.lane),
       laneColor: lanes[w.lane].color,
       shop: shopLinks(w.name),
+      local: localLinks(w.name),
+      localLabel: "Near " + LOCAL_ZIP,
       imgStyle: IMGS[w.name] ? "display:block;width:100%;height:100%;background:url(" + IMGS[w.name] + ") center/cover no-repeat" : "",
       hasImg: !!IMGS[w.name],
       noImg: !IMGS[w.name],
