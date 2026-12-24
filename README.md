@@ -1,0 +1,2 @@
+# vinoveritas
+AI for winos
