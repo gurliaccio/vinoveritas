@@ -217,6 +217,16 @@ button{-webkit-tap-highlight-color:transparent}
 <button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
 </sc-for>
 </div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px">
+<sc-if value="{{w.noConfirmDel}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{w.askDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #B3261E; border: 1px solid #D9A6A2">Delete</button>
+</sc-if>
+<sc-if value="{{w.confirmDel}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 14px; color: #372E2F">Delete this wine?</span>
+<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, delete</button>
+<button type="button" onClick="{{w.cancelDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">Cancel</button>
+</sc-if>
+</div>
 </div>
 </sc-if>
 </article>
@@ -227,6 +237,9 @@ button{-webkit-tap-highlight-color:transparent}
 </sc-if>
 <sc-if value="{{canCollapse}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; justify-content: center"><button type="button" onClick="{{collapseAll}}" style="min-height: 40px; padding: 0 24px; border-radius: 20px; border: 0; background: #F4E4E6; color: #4F3A3E; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">Show fewer ▴</button></div>
+</sc-if>
+<sc-if value="{{hasDeleted}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: center"><button type="button" onClick="{{restoreAll}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">{{restoreLabel}}</button></div>
 </sc-if>
 <sc-if value="{{noCards}}" hint-placeholder-val="{{false}}">
 <div style="padding: 32px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">No wines match these filters.</div>
@@ -261,6 +274,16 @@ button{-webkit-tap-highlight-color:transparent}
 <sc-for list="{{w.rate}}" as="b" hint-placeholder-count="3">
 <button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
 </sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px">
+<sc-if value="{{w.noConfirmDel}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{w.askDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #B3261E; border: 1px solid #D9A6A2">Delete</button>
+</sc-if>
+<sc-if value="{{w.confirmDel}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 14px; color: #372E2F">Delete this wine?</span>
+<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, delete</button>
+<button type="button" onClick="{{w.cancelDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">Cancel</button>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -644,7 +667,18 @@ class Component extends DCLogic {
     };
     // Reds go here. Each entry: { name, place, r: "loved" | "liked", lane: "rlight" | "rmed" | "rbold", color: "red" }
     const RED_BASE = [];
-    const WINES = BASE.concat(RED_BASE).map((w) => ({ ...w, color: w.color === "red" ? "red" : "white", r: ratings[w.name] || w.r, ...(NOTES[w.name] || {}) }));
+    let deleted = s.deleted;
+    if (!deleted) {
+      deleted = {};
+      try { deleted = JSON.parse(localStorage.getItem("winos-deleted") || "{}") || {}; } catch (e) {}
+    }
+    const saveDeleted = (next) => {
+      try { localStorage.setItem("winos-deleted", JSON.stringify(next)); } catch (e) {}
+      this.setState({ deleted: next, confirmDel: {} });
+    };
+    const confirmMap = s.confirmDel || {};
+    const deletedCount = Object.keys(deleted).filter((k) => deleted[k]).length;
+    const WINES = BASE.concat(RED_BASE).map((w) => ({ ...w, color: w.color === "red" ? "red" : "white", r: ratings[w.name] || w.r, ...(NOTES[w.name] || {}) })).filter((w) => !deleted[w.name]);
     const active = WINES.filter((w) => w.r !== "disliked");
     const loved = WINES.filter((w) => w.r === "loved").length;
     const liked = WINES.filter((w) => w.r === "liked").length;
@@ -716,7 +750,12 @@ class Component extends DCLogic {
     const openProps = (w) => ({
       isOpen: !!openMap[w.name],
       chev: openMap[w.name] ? "Hide details ▴" : "Details ▾",
-      toggle: () => this.setState({ open: { ...openMap, [w.name]: !openMap[w.name] } })
+      toggle: () => this.setState({ open: { ...openMap, [w.name]: !openMap[w.name] } }),
+      confirmDel: !!confirmMap[w.name],
+      noConfirmDel: !confirmMap[w.name],
+      askDelete: () => this.setState({ confirmDel: { [w.name]: true } }),
+      cancelDelete: () => this.setState({ confirmDel: {} }),
+      doDelete: () => saveDeleted({ ...deleted, [w.name]: true })
     });
     const rateBtns = (w) => [["loved", "Loved"], ["liked", "Liked"], ["disliked", "Didn't like"]].map(([k, l]) => ({
       label: l,
@@ -1024,6 +1063,9 @@ class Component extends DCLogic {
       showDisliked: ratingSel === "disliked",
       laneOpen: laneOpen,
       suggGroups: suggGroups,
+      hasDeleted: deletedCount > 0,
+      restoreLabel: "Restore " + deletedCount + (deletedCount === 1 ? " deleted wine" : " deleted wines"),
+      restoreAll: () => saveDeleted({}),
       modalOpen: !s.modalClosed,
       closeModal: () => this.setState({ modalClosed: true }),
       featured: featured,
