@@ -267,6 +267,27 @@ button{-webkit-tap-highlight-color:transparent}
 <span style="font-size: 16px; font-weight: 600; color: #211A1B">{{p.name}}</span>
 <span style="font-size: 13px; color: #524345">{{p.meta}}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #372E2F">{{p.why}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<button type="button" aria-expanded="{{p.shopOpen}}" onClick="{{p.shopToggle}}" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; background: transparent; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">{{p.shopChev}}</button>
+<sc-if value="{{p.shopOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: #75565C">Find it</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{p.shop}}" as="s" hint-placeholder-count="4">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: #75565C">{{p.localLabel}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{p.local}}" as="s" hint-placeholder-count="5">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
 </div>
 </sc-for>
 </article>
@@ -679,7 +700,23 @@ class Component extends DCLogic {
         { name: "Tiberio Pecorino", meta: "Abruzzo, Italy · Pecorino", why: "Early-picked, steel-fermented with native yeast, about 13.5% ABV. Citrus, herbs and white fruit with high acidity. Abruzzo is home to your Cirelli Trebbiano." }
       ]
     };
-    const suggGroups = WINES.filter((w) => w.r === "loved" && SUGG[w.name]).map((w) => ({ from: w.name, picks: SUGG[w.name] }));
+    const shopOpenMap = s.shopOpen || {};
+    const suggGroups = WINES.filter((w) => w.r === "loved" && SUGG[w.name]).map((w) => ({
+      from: w.name,
+      picks: SUGG[w.name].map((p) => {
+        const key = w.name + "|" + p.name;
+        const isOpen = !!shopOpenMap[key];
+        return {
+          ...p,
+          shopOpen: isOpen,
+          shopChev: isOpen ? "Shop ▴" : "Shop ▾",
+          shopToggle: () => this.setState({ shopOpen: { ...shopOpenMap, [key]: !isOpen } }),
+          shop: shopLinks(p.name),
+          local: localLinks(p.name),
+          localLabel: "Near " + LOCAL_ZIP
+        };
+      })
+    }));
 
     const laneOpen = laneSel !== "all" && !!lanes[laneSel];
     const laneList = laneOpen ? pool.filter((w) => w.lane === laneSel) : [];
