@@ -155,6 +155,14 @@ button{-webkit-tap-highlight-color:transparent}
 <a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
 </sc-for>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" aria-expanded="{{w.moreOpen}}" onClick="{{w.moreToggle}}" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; background: transparent; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">{{w.moreChev}}</button>
+<sc-if value="{{w.moreOpen}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{w.more}}" as="s" hint-placeholder-count="4">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</sc-if>
+</div>
 </div>
 
 <div role="group" aria-label="Change rating" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -284,6 +292,14 @@ button{-webkit-tap-highlight-color:transparent}
 <sc-for list="{{p.local}}" as="s" hint-placeholder-count="5">
 <a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
 </sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" aria-expanded="{{p.moreOpen}}" onClick="{{p.moreToggle}}" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; background: transparent; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">{{p.moreChev}}</button>
+<sc-if value="{{p.moreOpen}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{p.more}}" as="s" hint-placeholder-count="4">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -620,6 +636,21 @@ class Component extends DCLogic {
       if (KROGER_LISTED[name]) out.splice(2, 0, { label: "Kroger", href: KROGER_LISTED[name] });
       return out;
     };
+    const MORE_STORES = [
+      { label: "Wine shops on Google Maps", href: (name) => "https://www.google.com/maps/search/" + encodeURIComponent("wine shop near " + LOCAL_ZIP) },
+      { label: "Decatur Wine & Spirits", google: "Decatur Wine & Spirits" },
+      { label: "Whole Foods Market", google: "Whole Foods Market Atlanta" },
+      { label: "Costco", google: "Costco Atlanta" }
+    ];
+    const moreLinks = (name) => MORE_STORES.map((s) => ({
+      label: s.label,
+      href: s.google ? "https://www.google.com/search?q=" + encodeURIComponent(name + " " + s.google + " " + LOCAL_ZIP) : s.href(name)
+    }));
+    const moreState = s.moreOpen || {};
+    const moreProps = (key, name) => {
+      const on = !!moreState[key];
+      return { more: moreLinks(name), moreOpen: on, moreChev: on ? "More ▴" : "More ▾", moreToggle: () => this.setState({ moreOpen: { ...moreState, [key]: !on } }) };
+    };
     const shopLinks = (name) => {
       const q = encodeURIComponent(name + " wine");
       return [
@@ -639,6 +670,7 @@ class Component extends DCLogic {
       laneColor: lanes[w.lane].color,
       shop: shopLinks(w.name),
       local: localLinks(w.name),
+      ...moreProps("c|" + w.name, w.name),
       localLabel: "Near " + LOCAL_ZIP,
       imgStyle: IMGS[w.name] ? "display:block;width:100%;height:100%;background:url(" + IMGS[w.name] + ") center/cover no-repeat" : "",
       hasImg: !!IMGS[w.name],
@@ -720,6 +752,7 @@ class Component extends DCLogic {
           shopToggle: () => this.setState({ shopOpen: { ...shopOpenMap, [key]: !isOpen } }),
           shop: shopLinks(p.name),
           local: localLinks(p.name),
+          ...moreProps("s|" + key, p.name),
           localLabel: "Near " + LOCAL_ZIP
         };
       })
