@@ -140,6 +140,15 @@ button{-webkit-tap-highlight-color:transparent}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 12.5px; line-height: 1.5; color: #857375">{{w.facts}}</div>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #372E2F">{{w.notes}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: #75565C">Find it</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{w.shop}}" as="s" hint-placeholder-count="4">
+<a href="{{s.href}}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">{{s.label}} ↗</a>
+</sc-for>
+</div>
+</div>
+
 <div role="group" aria-label="Change rating" style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{w.rate}}" as="b" hint-placeholder-count="3">
 <button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
@@ -559,6 +568,15 @@ class Component extends DCLogic {
     const dislikedCards = WINES.filter((w) => w.r === "disliked").map((w) => ({
       name: w.name, place: w.place, facts: w.facts || "", notes: w.notes || "", rate: rateBtns(w), ...openProps(w)
     }));
+    const shopLinks = (name) => {
+      const q = encodeURIComponent(name + " wine");
+      return [
+        { label: "Wine-Searcher", href: "https://www.wine-searcher.com/find/" + encodeURIComponent(name).replace(/%20/g, "+") },
+        { label: "Vivino", href: "https://www.vivino.com/search/wines?q=" + q },
+        { label: "Wine.com", href: "https://www.wine.com/search/" + q + "/0" },
+        { label: "Google Shopping", href: "https://www.google.com/search?tbm=shop&q=" + q }
+      ];
+    };
     const cardsAll = ratingSel === "disliked" ? [] : pool.filter(
       (w) => (ratingSel === "all" || w.r === ratingSel) && (laneSel === "all" || w.lane === laneSel)
     ).map((w) => ({
@@ -567,6 +585,7 @@ class Component extends DCLogic {
       laneName: lanes[w.lane].name,
       dot: dotStyle(lanes[w.lane].color, w.lane),
       laneColor: lanes[w.lane].color,
+      shop: shopLinks(w.name),
       imgStyle: IMGS[w.name] ? "display:block;width:100%;height:100%;background:url(" + IMGS[w.name] + ") center/cover no-repeat" : "",
       hasImg: !!IMGS[w.name],
       noImg: !IMGS[w.name],
