@@ -92,7 +92,7 @@ button{-webkit-tap-highlight-color:transparent}
 <span>inoVeritas</span>
 </div>
 <h1 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 600; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em">Your taste profile</h1>
-<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: #524345">Aromatic whites now lead your list: Viogniers, Gewürztraminer and blends are most of what you love. Crisp, mineral whites follow close behind, and rich, oaky styles are the exception.</p>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: #524345">Aromatic whites now lead your list: Viogniers, Gewürztraminer and blends are most of what you love. Crisp, mineral whites follow close behind, and rich, oaky styles are the exception. Butter bombs were not invited.</p>
 </header>
 
 <section style="display: flex; flex-direction: column; gap: 18px">
@@ -115,7 +115,7 @@ button{-webkit-tap-highlight-color:transparent}
 <span style="font-size: 13px; color: #524345">Because you loved {{featured.from}}</span>
 </div>
 <sc-if value="{{hasManyFeat}}" hint-placeholder-val="{{true}}">
-<button type="button" onClick="{{featNext}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; background: transparent; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; cursor: pointer"><span>Another</span><span style="opacity: 0.7">{{featPos}}</span></button>
+<button type="button" onClick="{{featNext}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid #9D8F91; background: transparent; color: #524345; font: 500 13px Roboto, Inter, system-ui, sans-serif; cursor: pointer"><span>Another, please</span><span style="opacity: 0.7">{{featPos}}</span></button>
 </sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 0">
@@ -222,8 +222,8 @@ button{-webkit-tap-highlight-color:transparent}
 <button type="button" onClick="{{w.askDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #B3261E; border: 1px solid #D9A6A2">Delete</button>
 </sc-if>
 <sc-if value="{{w.confirmDel}}" hint-placeholder-val="{{false}}">
-<span style="font-size: 14px; color: #372E2F">Delete this wine?</span>
-<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, delete</button>
+<span style="font-size: 14px; color: #372E2F">Pour it out for good?</span>
+<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, pour it out</button>
 <button type="button" onClick="{{w.cancelDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">Cancel</button>
 </sc-if>
 </div>
@@ -242,7 +242,7 @@ button{-webkit-tap-highlight-color:transparent}
 <div style="display: flex; justify-content: center"><button type="button" onClick="{{restoreAll}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">{{restoreLabel}}</button></div>
 </sc-if>
 <sc-if value="{{noCards}}" hint-placeholder-val="{{false}}">
-<div style="padding: 32px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">No wines match these filters.</div>
+<div style="padding: 32px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">No wines match these filters. The bottle you want is not on this shelf.</div>
 </sc-if>
 <sc-if value="{{noRedsYet}}" hint-placeholder-val="{{false}}">
 <div style="box-sizing: border-box; background: #FBF1F2; border-radius: 16px; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; max-width: 560px">
@@ -255,7 +255,7 @@ button{-webkit-tap-highlight-color:transparent}
 <sc-if value="{{showDisliked}}" hint-placeholder-val="{{false}}">
 <section style="display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">Didn't like</h2>
-<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #524345">Bottles to skip. These are left out of the lane counts above.</p>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #524345">Bottles to skip. They sit in the naughty corner and are left out of the lane counts above.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px">
 <sc-for list="{{dislikedCards}}" as="w" hint-placeholder-count="2">
 <article style="box-sizing: border-box; background: #fff; border: 1px dashed #9D8F91; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
@@ -280,8 +280,8 @@ button{-webkit-tap-highlight-color:transparent}
 <button type="button" onClick="{{w.askDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #B3261E; border: 1px solid #D9A6A2">Delete</button>
 </sc-if>
 <sc-if value="{{w.confirmDel}}" hint-placeholder-val="{{false}}">
-<span style="font-size: 14px; color: #372E2F">Delete this wine?</span>
-<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, delete</button>
+<span style="font-size: 14px; color: #372E2F">Pour it out for good?</span>
+<button type="button" onClick="{{w.doDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: #B3261E; color: #fff; border: 1px solid #B3261E">Yes, pour it out</button>
 <button type="button" onClick="{{w.cancelDelete}}" style="min-height: 36px; padding: 0 16px; border-radius: 8px; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer; background: transparent; color: #524345; border: 1px solid #9D8F91">Cancel</button>
 </sc-if>
 </div>
@@ -291,7 +291,7 @@ button{-webkit-tap-highlight-color:transparent}
 </sc-for>
 </div>
 <sc-if value="{{noDisliked}}" hint-placeholder-val="{{false}}">
-<div style="padding: 28px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">Nothing here yet. Use Didn't like on any wine card.</div>
+<div style="padding: 28px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">Nothing here yet. Use Didn't like on any wine card and it goes to the naughty corner.</div>
 </sc-if>
 </section>
 </sc-if>
@@ -301,7 +301,7 @@ button{-webkit-tap-highlight-color:transparent}
 <section style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">Suggestions</h2>
-<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Two bottles to try for each wine you love, picked for how they are made as much as where they come from. Vintages change, so check the label and your shop before you buy.</p>
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Two bottles to try for each wine you love, picked for how they are made as much as where they come from. Vintages change, so check the label and your shop before you buy. We take no responsibility for what happens at checkout.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
 <sc-for list="{{suggGroups}}" as="g" hint-placeholder-count="4">
@@ -458,7 +458,7 @@ button{-webkit-tap-highlight-color:transparent}
 <span style="font-size: 13px; color: #857375; flex: none">{{histChev}}</span>
 </button>
 <sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Every bottle on this page sits at the end of a very long line. A few of the stops along it.</p>
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Every bottle on this page sits at the end of a very long line. A few of the stops along it, in case you need small talk for dinner.</p>
 <div class="tl">
 <article><div class="yr">c. 6000 BCE</div><div class="ttl">Georgia, the Caucasus</div><p>Clay vessels buried in the ground held fermenting grape juice. Georgians still make wine this way in qvevri.</p></article>
 <article><div class="yr">c. 4100 BCE</div><div class="ttl">Areni-1 cave, Armenia</div><p>The oldest known winery: a press, fermentation vats and storage jars, found in a mountain cave.</p></article>
@@ -473,7 +473,7 @@ button{-webkit-tap-highlight-color:transparent}
 </sc-if>
 </section>
 
-<footer style="font-size: 13px; line-height: 1.6; color: #524345; border-top: 1px solid #F1E5E6; padding-top: 20px">Lanes and the score are working groupings drawn from your tasting log and what the producers publish, not rules. They will shift as you log more bottles.</footer>
+<footer style="font-size: 13px; line-height: 1.6; color: #524345; border-top: 1px solid #F1E5E6; padding-top: 20px">Lanes and the score are working groupings drawn from your tasting log and what the producers publish, not rules. They will shift as you log more bottles. So will your opinions, and that is allowed.</footer>
 
 </div>
 </div>
@@ -847,9 +847,9 @@ class Component extends DCLogic {
     const cards = expanded ? cardsAll : cardsAll.slice(0, LIMIT);
     const canExpand = !expanded && cardsAll.length > LIMIT;
     const canCollapse = !!s.showAll && !filtered && cardsAll.length > LIMIT;
-    const showingText = "Showing " + cards.length + (cardsAll.length > cards.length ? " of " + cardsAll.length : "") + (cardsAll.length === 1 ? " wine" : " wines");
+    const showingText = "Showing " + cards.length + (cardsAll.length > cards.length ? " of " + cardsAll.length : "") + (cardsAll.length === 1 ? " wine" : " wines") + (cardsAll.length > cards.length ? ". Pace yourself." : "");
     const histOpen = !!s.histOpen;
-    const scorerIntro = "A rough heuristic built from the " + WINES.length + " wines you've logged: a nudge, not a verdict. Tick whatever you can confirm from the label or the producer’s tech sheet.";
+    const scorerIntro = "A rough heuristic built from the " + WINES.length + " wines you've logged: a nudge, not a verdict. Tick whatever you can confirm from the label or the producer’s tech sheet. No sommeliers were consulted.";
 
     const SUGG = {
       "Neyers 304 Chardonnay": [
@@ -1026,16 +1026,16 @@ class Component extends DCLogic {
     const factorsModal = buildFactors("m");
 
     let verdict = "Probably not";
-    let note = "Few of the traits that run through your loved wines. Worth a taste only if the price or story appeals.";
+    let note = "Few of the traits that run through your loved wines. Worth a taste only if the price or story appeals, or if someone else is paying.";
     if (score >= 5) {
       verdict = "Strong match";
-      note = "This reads like your loved wines: tense, fresh and restrained.";
+      note = "This reads like your loved wines: tense, fresh and restrained. Buy two: one for now, one for pretending you will wait.";
     } else if (score >= 3) {
       verdict = "Likely";
-      note = "Several of your signature traits are present. A good bet.";
+      note = "Several of your signature traits are present. A good bet, and no sommelier was needed.";
     } else if (score >= 1) {
       verdict = "Maybe";
-      note = "Some overlap with your taste, but not the core of it.";
+      note = "Some overlap with your taste, but not the core of it. A coin flip, with slightly better odds.";
     }
     const pct = Math.max(0, Math.min(100, Math.round(((score + 3) / 9) * 100)));
 
