@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VinoVeritas</title>
+<meta name="theme-color" content="#FFFCFF">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+h1,h2,h3,.serif{font-family:'Roboto','Inter',system-ui,sans-serif!important;letter-spacing:0!important}
+h1{font-size:clamp(36px,6vw,45px)!important;font-weight:400!important;line-height:1.15!important}
+h2{font-size:clamp(24px,3.4vw,28px)!important;font-weight:400!important;line-height:1.3!important}
+h3{font-size:22px!important;font-weight:500!important;line-height:1.3!important}
+.hero-grapes{display:none}
+@media (max-width:760px){.hero-grapes{display:none}}
+.rule{display:flex;align-items:center;gap:0}
+.rule i{flex:1;height:1px;background:#DFCDCF}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tl article{box-sizing:border-box;background:#FBF1F2;border:0;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tl .yr{font-family:'Roboto','Inter',sans-serif;font-weight:500;font-size:24px;color:#7A2E42;line-height:1.2}
+.tl .ttl{font-weight:600;font-size:15px;color:#211A1B}
+.tl p{margin:0;font-size:14px;line-height:1.55;color:#524345}
+
+.lanes{flex-wrap:wrap}
+html{-webkit-text-size-adjust:100%}
+button{-webkit-tap-highlight-color:transparent}
+@media (max-width:600px){.page-pad{padding:32px 16px 56px!important}.lanes>button{min-width:calc(50% - 6px)!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="page-pad" style="width: 100%; box-sizing: border-box; background: #FFFCFF; color: #211A1B; font-family: 'Roboto', 'Inter', system-ui, sans-serif; letter-spacing: 0.25px; padding: 56px 24px 72px">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: flex; flex-direction: column; gap: 14px; position: relative">
+<svg class="hero-grapes" viewBox="0 0 124 140" aria-hidden="true" focusable="false">
+<path d="M62 4 C62 16 60 22 56 30" stroke="#7C895D" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<path d="M62 12 C80 -4 108 4 112 26 C100 24 94 30 96 40 C86 34 76 38 74 48 C66 36 56 32 62 12Z" fill="#65696D"></path>
+<path d="M64 14 C76 22 88 28 96 40" stroke="#727D55" stroke-width="1.5" fill="none"></path>
+<g fill="#955868">
+<circle cx="28" cy="52" r="11"></circle><circle cx="50" cy="52" r="11"></circle><circle cx="72" cy="52" r="11"></circle><circle cx="94" cy="52" r="11"></circle>
+<circle cx="39" cy="72" r="11"></circle><circle cx="61" cy="72" r="11"></circle><circle cx="83" cy="72" r="11"></circle>
+<circle cx="50" cy="92" r="11"></circle><circle cx="72" cy="92" r="11"></circle>
+<circle cx="61" cy="112" r="11"></circle>
+</g>
+<g fill="#fff" opacity=".22">
+<circle cx="24" cy="48" r="3"></circle><circle cx="46" cy="48" r="3"></circle><circle cx="68" cy="48" r="3"></circle><circle cx="90" cy="48" r="3"></circle>
+<circle cx="35" cy="68" r="3"></circle><circle cx="57" cy="68" r="3"></circle><circle cx="79" cy="68" r="3"></circle>
+<circle cx="46" cy="88" r="3"></circle><circle cx="68" cy="88" r="3"></circle><circle cx="57" cy="108" r="3"></circle>
+</g>
+</svg>
+<div class="serif" style="display: flex; align-items: center; gap: 4px; font-size: 28px; font-weight: 500; color: {{accent}}">
+<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" focusable="false" style="flex: none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="mbBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C4C5"/><stop offset="0.5" stop-color="#B5B0B2"/><stop offset="1" stop-color="#A59EA1"/></linearGradient>
+<filter id="mbCloud" x="0" y="0" width="96" height="96" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.55"/></filter>
+<filter id="mbVeinA" x="-30" y="-30" width="156" height="156" filterUnits="userSpaceOnUse"><feTurbulence type="turbulence" baseFrequency="0.007 0.028" numOctaves="5" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 1 0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer></filter>
+<filter id="mbVeinB" x="-30" y="-30" width="156" height="156" filterUnits="userSpaceOnUse"><feTurbulence type="turbulence" baseFrequency="0.009 0.04" numOctaves="4" seed="17"/><feColorMatrix type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.21  0 0 0 0 0.23  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 1 0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer></filter>
+<filter id="mbVeinC" x="-30" y="-30" width="156" height="156" filterUnits="userSpaceOnUse"><feTurbulence type="turbulence" baseFrequency="0.005 0.022" numOctaves="5" seed="41"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 1 1 0.4 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer></filter>
+<filter id="mbEtch" x="0" y="0" width="96" height="96" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="mbHatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="2" stroke="#B1B4B8" stroke-width="0.4" opacity="0.5"/></pattern>
+<clipPath id="mbClip"><rect x="2" y="2" width="92" height="92" rx="3"/></clipPath>
+<linearGradient id="mbEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9F9FA"/><stop offset="1" stop-color="#A5A9AD"/></linearGradient>
+<linearGradient id="mbGroove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55575A"/><stop offset="1" stop-color="#696C70"/></linearGradient>
+</defs>
+<g clip-path="url(#mbClip)">
+<rect width="96" height="96" fill="url(#mbBase)"/>
+<rect width="96" height="96" filter="url(#mbCloud)" opacity="0.4"/>
+<g transform="rotate(-32 48 48)">
+<rect x="-30" y="-30" width="156" height="156" filter="url(#mbVeinB)" opacity="0.5"/>
+<rect x="-30" y="-30" width="156" height="156" filter="url(#mbVeinC)" opacity="0.75"/>
+<rect x="-30" y="-30" width="156" height="156" filter="url(#mbVeinA)" opacity="1"/>
+</g>
+</g>
+<rect x="2" y="2" width="92" height="92" rx="3" fill="none" stroke="url(#mbEdge)" stroke-width="2"/>
+<rect x="5.5" y="5.5" width="85" height="85" rx="1.5" fill="none" stroke="#57595D" stroke-width="0.6" opacity="0.5" filter="url(#mbEtch)"/>
+<g filter="url(#mbEtch)">
+<g transform="translate(1 1.1)" fill="#F6F7F8" opacity="0.85"><path d="M16 18 L36 18 L51 56 L66 18 L80 18 L53 82 L44 82 Z"/><path d="M9 15.5 H42 V19.5 H9 Z"/><path d="M60 15.5 H86 V19.5 H60 Z"/></g>
+<g fill="url(#mbGroove)"><path d="M16 18 L36 18 L51 56 L66 18 L80 18 L53 82 L44 82 Z"/><path d="M9 15.5 H42 V19.5 H9 Z"/><path d="M60 15.5 H86 V19.5 H60 Z"/></g>
+<g fill="url(#mbHatch)"><path d="M16 18 L36 18 L51 56 L66 18 L80 18 L53 82 L44 82 Z"/></g>
+</g>
+</svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">V</span>
+<span>inoVeritas</span>
+</div>
+<h1 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 600; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em">Your taste profile</h1>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: #524345">Aromatic whites now lead your list: Viogniers, Gewürztraminer and blends are most of what you love. Crisp, mineral whites follow close behind, and rich, oaky styles are the exception.</p>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">The shape of your taste</h2>
+<div class="lanes" style="display: flex; gap: 6px; align-items: flex-start">
+<sc-for list="{{laneCols}}" as="col" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{col.on}}" onClick="{{col.pick}}" style="{{col.wrap}}">
+<span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 24px; line-height: 28px; font-weight: 400">{{col.count}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #524345"><span style="{{col.dot}}"></span><span>{{col.label}}</span></span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+<span style="font-size: 14px; color: #524345">{{showingText}}</span>
+<div role="group" aria-label="Filter by rating" style="display: inline-flex; border: 1px solid #9D8F91; border-radius: 20px; overflow: hidden">
+<sc-for list="{{ratingSeg}}" as="b" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}"><span>{{b.label}}</span><span style="opacity: 0.7">{{b.n}}</span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px">
+<sc-for list="{{cards}}" as="w" hint-placeholder-count="9">
+<article style="box-sizing: border-box; background: #FBF1F2; border: 0; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" aria-expanded="{{w.isOpen}}" onClick="{{w.toggle}}" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; padding: 0; margin: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit">
+<span style="flex: none; width: 56px; height: 74px; border-radius: 8px; overflow: hidden; background: #F4E4E6; display: flex; align-items: center; justify-content: center; color: {{w.laneColor}}">
+<sc-if value="{{w.hasImg}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="Label photo" style="{{w.imgStyle}}"></span></sc-if>
+<sc-if value="{{w.noImg}}" hint-placeholder-val="{{false}}"><svg width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2h5v9c0 3 4.5 5 4.5 10v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V21c0-5 4.5-7 4.5-10V2z"/><path d="M4 28h14"/></svg></sc-if>
+</span>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1">
+<span class="serif" style="font-size: 20px; font-weight: 500; line-height: 1.3">{{w.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #524345">{{w.place}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #211A1B"><span style="{{w.dot}}"></span><span>{{w.laneName}}</span></span>
+</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none">
+<span style="{{w.badgeStyle}}">{{w.badgeLabel}}</span>
+<span style="font-size: 12px; color: #857375">{{w.chev}}</span>
+</span>
+</button>
+<sc-if value="{{w.isOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12.5px; line-height: 1.5; color: #857375">{{w.facts}}</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #372E2F">{{w.notes}}</p>
+<div role="group" aria-label="Change rating" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{w.rate}}" as="b" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{canExpand}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: center"><button type="button" onClick="{{expandAll}}" style="min-height: 40px; padding: 0 24px; border-radius: 20px; border: 0; background: #F4E4E6; color: #4F3A3E; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">{{moreLabel}}</button></div>
+</sc-if>
+<sc-if value="{{canCollapse}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: center"><button type="button" onClick="{{collapseAll}}" style="min-height: 40px; padding: 0 24px; border-radius: 20px; border: 0; background: #F4E4E6; color: #4F3A3E; font: 500 14px Roboto, Inter, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">Show fewer ▴</button></div>
+</sc-if>
+<sc-if value="{{noCards}}" hint-placeholder-val="{{false}}">
+<div style="padding: 32px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">No wines match these filters.</div>
+</sc-if>
+<sc-if value="{{noRedsYet}}" hint-placeholder-val="{{false}}">
+<div style="box-sizing: border-box; background: #FBF1F2; border-radius: 16px; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<span class="serif" style="font-size: 20px; font-weight: 500; line-height: 1.3">Your first red goes here</span>
+<span style="font-size: 14px; line-height: 1.6; color: #524345">No reds logged yet. Send a photo of the label, or a name and a rating, and it appears here with facts and tasting notes. Reds sort into three lanes: Light &amp; bright, Medium &amp; balanced, and Bold &amp; structured.</span>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{showDisliked}}" hint-placeholder-val="{{false}}">
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">Didn't like</h2>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #524345">Bottles to skip. These are left out of the lane counts above.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px">
+<sc-for list="{{dislikedCards}}" as="w" hint-placeholder-count="2">
+<article style="box-sizing: border-box; background: #fff; border: 1px dashed #9D8F91; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" aria-expanded="{{w.isOpen}}" onClick="{{w.toggle}}" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; padding: 0; margin: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit">
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span class="serif" style="font-size: 20px; font-weight: 500; line-height: 1.3">{{w.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #524345">{{w.place}}</span>
+</span>
+<span style="font-size: 12px; color: #857375; flex: none">{{w.chev}}</span>
+</button>
+<sc-if value="{{w.isOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12.5px; line-height: 1.5; color: #857375">{{w.facts}}</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #372E2F">{{w.notes}}</p>
+<div role="group" aria-label="Change rating" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{w.rate}}" as="b" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{noDisliked}}" hint-placeholder-val="{{false}}">
+<div style="padding: 28px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">Nothing here yet. Use Didn't like on any wine card.</div>
+</sc-if>
+</section>
+</sc-if>
+
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">Would you like it?</h2>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #524345">{{scorerIntro}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{factors}}" as="f" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{f.on}}" onClick="{{f.toggle}}" style="{{f.style}}">
+<span style="{{f.boxStyle}}"></span>
+<span style="flex: 1; text-align: left">{{f.label}}</span>
+<span style="font-weight: 600">{{f.pts}}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; box-sizing: border-box; background: #FBE1E5; color: #5C1F31; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #75565C">Draft score</div>
+<div style="font-family: 'Roboto', 'Inter', sans-serif; font-weight: 600; font-size: 72px; line-height: 1; letter-spacing: -0.03em">{{scoreText}}</div>
+<div style="font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 24px">{{verdict}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #75565C">{{note}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="height: 10px; border-radius: 5px; background: #EFD4D9; overflow: hidden">
+<div style="{{meterStyle}}"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #75565C"><span>Unlikely</span><span>Strong match</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Roboto', 'Inter', sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">Suggestions</h2>
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Two bottles to try for each wine you love, picked for how they are made as much as where they come from. Vintages change, so check the label and your shop before you buy.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{suggGroups}}" as="g" hint-placeholder-count="4">
+<article style="box-sizing: border-box; background: #FBF1F2; border: 0; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: #857375">Because you loved</span>
+<h3 style="margin: 0">{{g.from}}</h3>
+</div>
+<sc-for list="{{g.picks}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #F1E5E6">
+<span style="font-size: 16px; font-weight: 600; color: #211A1B">{{p.name}}</span>
+<span style="font-size: 13px; color: #524345">{{p.meta}}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #372E2F">{{p.why}}</p>
+</div>
+</sc-for>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{noSugg}}" hint-placeholder-val="{{false}}">
+<div style="padding: 28px; text-align: center; color: #524345; border: 1px dashed #9D8F91; border-radius: 12px">Mark a wine as Loved and its suggestions will appear here.</div>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 22px; border-top: 1px solid #DFCDCF; padding-top: 24px">
+<button type="button" aria-expanded="{{histOpen}}" onClick="{{histToggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit">
+<h2 style="margin: 0; font-weight: 500">Eight thousand years in the glass</h2>
+<span style="font-size: 13px; color: #857375; flex: none">{{histChev}}</span>
+</button>
+<sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.55; color: #524345">Every bottle on this page sits at the end of a very long line. A few of the stops along it.</p>
+<div class="tl">
+<article><div class="yr">c. 6000 BCE</div><div class="ttl">Georgia, the Caucasus</div><p>Clay vessels buried in the ground held fermenting grape juice. Georgians still make wine this way in qvevri.</p></article>
+<article><div class="yr">c. 4100 BCE</div><div class="ttl">Areni-1 cave, Armenia</div><p>The oldest known winery: a press, fermentation vats and storage jars, found in a mountain cave.</p></article>
+<article><div class="yr">c. 3000 BCE</div><div class="ttl">Egypt</div><p>Wine travels with the pharaohs. Jars in the tombs carry what amount to labels naming the year and the vineyard.</p></article>
+<article><div class="yr">c. 600 BCE</div><div class="ttl">Greeks and Phoenicians</div><p>Traders carry the vine across the Mediterranean. Greek settlers plant it at Massalia, now Marseille.</p></article>
+<article><div class="yr">1st c. CE</div><div class="ttl">Rome</div><p>Legions and farmers plant vines through Gaul, Iberia and the Rhine valley, laying down many of today's wine regions.</p></article>
+<article><div class="yr">1100s</div><div class="ttl">Monks in Burgundy</div><p>Cistercians and Benedictines study their vineyards plot by plot, an early form of terroir. Clos de Vougeot is theirs.</p></article>
+<article><div class="yr">1600s</div><div class="ttl">Glass and cork</div><p>Sturdy glass bottles and tight corks make aging possible for the first time. Wine can now improve in the cellar.</p></article>
+<article><div class="yr">1860s</div><div class="ttl">Phylloxera</div><p>A root louse from North America ruins Europe's vineyards. The cure is grafting European vines onto American rootstock.</p></article>
+<article><div class="yr">1976</div><div class="ttl">Judgment of Paris</div><p>In a blind tasting, a Napa Chardonnay, Chateau Montelena 1973, beats the white Burgundies. California is on the map.</p></article>
+</div>
+</sc-if>
+</section>
+
+<footer style="font-size: 13px; line-height: 1.6; color: #524345; border-top: 1px solid #F1E5E6; padding-top: 20px">Lanes and the score are working groupings drawn from your tasting log and what the producers publish, not rules. They will shift as you log more bottles.</footer>
+
+</div>
+</div>
+</template>
+<script>
+
+class DCLogic {
+  constructor(root, tpl) { this.props = {}; this.state = {}; this._root = root; this._tpl = tpl; }
+  setState(p) { this.state = { ...this.state, ...p }; this._schedule(); }
+  _schedule() { if (this._q) return; this._q = true; Promise.resolve().then(() => { this._q = false; this._render(); }); }
+  _render() {
+    const vals = this.renderVals();
+    const y = window.scrollY;
+    const frag = document.createDocumentFragment();
+    this._tpl.content.childNodes.forEach((n) => renderNode(n, vals).forEach((c) => frag.appendChild(c)));
+    this._root.replaceChildren(frag);
+    window.scrollTo(0, y);
+  }
+}
+function look(path, scope) {
+  return path.trim().split(".").reduce((o, k) => (o == null ? undefined : o[k]), scope);
+}
+function interp(str, scope) {
+  const whole = str.match(/^\s*\{\{([^}]*)\}\}\s*$/);
+  if (whole) return look(whole[1], scope);
+  return str.replace(/\{\{([^}]*)\}\}/g, (_, p) => { const v = look(p, scope); return v == null ? "" : v; });
+}
+function renderNode(n, scope) {
+  if (n.nodeType === 3) {
+    return [document.createTextNode(String(interp(n.nodeValue, scope) ?? "").replace(/^undefined$/, ""))];
+  }
+  if (n.nodeType !== 1) return [];
+  const tag = n.localName;
+  if (tag === "sc-for") {
+    const list = interp(n.getAttribute("list"), scope) || [];
+    const as = n.getAttribute("as");
+    const out = [];
+    list.forEach((item) => n.childNodes.forEach((c) => renderNode(c, { ...scope, [as]: item }).forEach((r) => out.push(r))));
+    return out;
+  }
+  if (tag === "sc-if") {
+    if (!interp(n.getAttribute("value"), scope)) return [];
+    const out = [];
+    n.childNodes.forEach((c) => renderNode(c, scope).forEach((r) => out.push(r)));
+    return out;
+  }
+  const el = n.namespaceURI === "http://www.w3.org/1999/xhtml" ? document.createElement(tag) : document.createElementNS(n.namespaceURI, tag);
+  for (const a of n.attributes) {
+    if (a.name.startsWith("hint-")) continue;
+    const v = interp(a.value, scope);
+    if (a.name === "onclick" && typeof v === "function") { el.addEventListener("click", v); continue; }
+    if (v == null || v === false && a.value.includes("{{") && !a.name.startsWith("aria-")) continue;
+    el.setAttribute(a.name, String(v));
+  }
+  n.childNodes.forEach((c) => renderNode(c, scope).forEach((r) => el.appendChild(r)));
+  return [el];
+}
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? "#7A2E42";
+    const s = this.state || {};
+    const ratingSel = s.rating ?? "all";
+    const laneSel = s.lane ?? "all";
+    const colorSel = s.color ?? "all";
+    const picks = s.picks || {};
+    const openMap = s.open || {};
+    const INK = "#211A1B";
+    const lt = (hex) => {
+      const x = hex.replace("#", "");
+      const c = [0, 2, 4].map((i) => Math.round(parseInt(x.slice(i, i + 2), 16) * 0.8 + 51));
+      return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+    };
+    const LINE = "#DFCDCF";
+
+    const lanes = {
+      crisp: { name: "Crisp & mineral", color: "#EBEFC6" },
+      floral: { name: "Floral & aromatic", color: "#EDDC8B" },
+      round: { name: "Rounder & textured", color: "#EFD17B" },
+      rich: { name: "Richer & creamier", color: "#E1B667" },
+      open: { name: "To place", color: "#EBECED" },
+      rlight: { name: "Light & bright", color: "#B98EA5" },
+      rmed: { name: "Medium & balanced", color: "#89617D" },
+      rbold: { name: "Bold & structured", color: "#624C61" }
+    };
+    const laneOrder = ["crisp", "floral", "round", "rich", "open"];
+    const redOrder = ["rlight", "rmed", "rbold"];
+
+    const BASE = [
+      { name: "Neyers 304 Chardonnay", place: "Sonoma County · Chardonnay", r: "loved", lane: "crisp" },
+      { name: "Savvoglou Tsivolas Assyrtiko", place: "Limnos, Greece · Assyrtiko", r: "loved", lane: "crisp" },
+      { name: "Diatom Chardonnay", place: "Santa Barbara County · Chardonnay", r: "loved", lane: "crisp" },
+      { name: "Argiolas Costamolino", place: "Sardinia · Vermentino", r: "loved", lane: "crisp" },
+      { name: "Gramona Gessamí", place: "Penedès, Spain · Sauvignon Blanc blend", r: "loved", lane: "floral" },
+      { name: "Illahe Viognier", place: "Willamette Valley, Oregon · Viognier", r: "loved", lane: "floral" },
+      { name: "La Miraja Cuore di Luna", place: "Calosso, Piemonte, Italy · Chardonnay", r: "loved", lane: "crisp" },
+      { name: "Scribe Chardonnay 2023", place: "Sonoma Valley · Chardonnay", r: "liked", lane: "crisp" },
+      { name: "De Wetshof Limestone Hill", place: "Robertson, South Africa · Chardonnay", r: "liked", lane: "crisp" },
+      { name: "Cirelli Trebbiano d'Abruzzo", place: "Abruzzo, Italy · Trebbiano", r: "liked", lane: "crisp" },
+      { name: "Ravines Dry Riesling", place: "Finger Lakes, New York · Riesling", r: "liked", lane: "crisp" },
+      { name: "Micro-Cosme Sauvignon-Viognier", place: "Vin de France · Sauvignon Blanc, Viognier", r: "loved", lane: "floral" },
+      { name: "La Miraja Alterego Viognier", place: "Piemonte, Italy · Viognier", r: "loved", lane: "floral" },
+      { name: "Banyan Gewürztraminer", place: "Monterey County · Gewürztraminer", r: "liked", lane: "floral" },
+      { name: "Fratelli Ponte Roero Arneis", place: "Roero, Piemonte, Italy · Arneis", r: "liked", lane: "floral" },
+      { name: "Terredora Corte di Giso Falanghina", place: "Irpinia, Campania, Italy · Falanghina", r: "liked", lane: "floral" },
+      { name: "Uni Fiano", place: "Salento, Puglia, Italy · Fiano", r: "loved", lane: "floral" },
+      { name: "Alice Verdeca", place: "Salento, Puglia, Italy · Verdeca", r: "loved", lane: "crisp" },
+      { name: "Secateurs Chenin Blanc", place: "Swartland, South Africa · Chenin Blanc", r: "liked", lane: "round" },
+      { name: "Cade Sauvignon Blanc 2021", place: "Napa Valley · Sauvignon Blanc", r: "liked", lane: "round" },
+      { name: "Elizabeth Rose Chardonnay", place: "Napa Valley · Chardonnay", r: "liked", lane: "round" },
+      { name: "St. Innocent Villages Cuvée", place: "Willamette Valley, Oregon · Chardonnay", r: "liked", lane: "round" },
+      { name: "Bezel Chardonnay", place: "San Luis Obispo Coast · Chardonnay", r: "liked", lane: "round" },
+      { name: "Trefethen Eshcol White", place: "Napa Valley · Chardonnay", r: "liked", lane: "round" },
+      { name: "Buehler Russian River Chardonnay", place: "Russian River Valley · Chardonnay", r: "liked", lane: "rich" },
+      { name: "Decoy California Chardonnay", place: "California · Chardonnay", r: "liked", lane: "rich" },
+      { name: "Cline Viognier", place: "Mendocino County, California · Viognier", r: "loved", lane: "floral" },
+      { name: "William Hill Chardonnay 2024", place: "California · Chardonnay", r: "liked", lane: "rich" },
+      { name: "Pine Ridge Chenin Blanc + Viognier", place: "Clarksburg & Lodi, California · Chenin Blanc, Viognier", r: "loved", lane: "floral" },
+      { name: "Standing Stone Viognier", place: "Seneca Lake, Finger Lakes, New York · Viognier", r: "loved", lane: "floral" },
+      { name: "Standing Stone Gewürztraminer", place: "Seneca Lake, Finger Lakes, New York · Gewürztraminer", r: "loved", lane: "floral" }
+    ];
+
+    let ratings = s.ratings;
+    if (!ratings) {
+      ratings = {};
+      try { ratings = JSON.parse(localStorage.getItem("winos-ratings") || "{}") || {}; } catch (e) {}
+    }
+    if (!this._dbStarted) {
+      this._dbStarted = true;
+      (async () => {
+        try {
+          const db = window.claude ? await window.claude.use("db") : null;
+          if (!db) return;
+          this._db = db;
+          db.doc("winos/ratings").onSnapshot((snap) => {
+            const d = snap.exists ? snap.data() : null;
+            if (d && d.map && typeof d.map === "object") {
+              try { localStorage.setItem("winos-ratings", JSON.stringify(d.map)); } catch (e) {}
+              this.setState({ ratings: d.map });
+            }
+          }, () => {});
+        } catch (e) {}
+      })();
+    }
+    const setRating = (name, r) => {
+      const next = { ...ratings, [name]: r };
+      try { localStorage.setItem("winos-ratings", JSON.stringify(next)); } catch (e) {}
+      if (this._db) { this._db.doc("winos/ratings").set({ map: next }).catch(() => {}); }
+      this.setState({ ratings: next });
+    };
+    const NOTES = {
+      "La Miraja Cuore di Luna": { facts: "100% Chardonnay · Piemonte · estate Calosso vineyard · stainless steel, native yeast, no malolactic · 12.5–13% ABV", notes: "Made by Eugenio Gatti inside the old castle of Castagnole Monferrato. The tech sheet lists clementine, pineapple and white peach, TA 6 g/L, and a clean, crisp finish. Retailers add grapefruit and a touch of bitter almond and honey, with minimal oak. One community reviewer found a vintage too sweet and buttery, so vintages vary." },
+      "Uni Fiano": { facts: "100% Fiano · Produttori di Manduria · Salento IGT, Puglia · your bottle: 2025 · 12.5% ABV · dry", notes: "Uni is Italian for sea urchin, a companion label to Alice, the anchovy. The back label describes golden delicious apple, pear and orange blossom, refreshing and dry, and suggests seafood crudo and light pastas served well chilled. A retailer adds medium body, refreshing acidity and white flowers. The label doesn't say how it is made, and I couldn't find a tech sheet." },
+      "Alice Verdeca": { facts: "100% Verdeca · Produttori di Manduria (co-op founded 1932) · Salento IGT · 13% ABV · stainless steel, no oak", notes: "\"Alice\" is Italian for anchovy, hence the fish on the label. Verdeca is a rare native Puglian white, harvested mid-September from espalier vines. Retailer notes describe hawthorn, acacia, yellow grapefruit, and mineral and saline notes, with a floral finish. A natural fit for your crisp, saline lane." },
+      "Neyers 304 Chardonnay": { facts: "Chardonnay · southern Sonoma County · your bottle: 2024 · 14.1% ABV · hand-picked, whole-cluster pressed, native yeast · Grade 304 stainless steel and neutral oak", notes: "The back label says the grapes are hand-picked and whole-cluster pressed, fermented with native wild yeast, then aged in Grade 304 stainless-steel tanks and neutral-oak barrels, giving a wine it calls bright, fresh, crisp and delicious. Named for the food-grade 304 steel. Neyers has described it as a nod to Chablis and has said some vintages skip malolactic, but the label doesn't say, so I can't confirm it for 2024. Expect apple, pear and nectarine, citrus, and a wet-stone edge. At 14.1% it is one of the higher-alcohol wines you love." },
+      "Savvoglou Tsivolas Assyrtiko": { facts: "Assyrtiko · Limnos, Greece · organic, per your log", notes: "I could not find a published tech sheet for this bottle. Assyrtiko in general brings lemon and grapefruit, a salty mineral streak and high acidity, which fits why it sits with your loved wines." },
+      "Diatom Chardonnay": { facts: "Chardonnay · Santa Barbara County · stainless steel, about six months · no oak, no malolactic", notes: "Winemaker Greg Brewer ferments it cool in small steel tanks and blocks malolactic to keep it vivid. Reviewers describe exotic citrus, mint and herbs, white peach and a saline finish. The name comes from the diatomaceous earth in the vineyard soils." },
+      "Argiolas Costamolino": { facts: "Vermentino, about 90% · Vermentino di Sardegna DOC · your bottle: 2024 · stainless steel · about 13%", notes: "Fermented in steel, with a partial malolactic for a little roundness. Lemon-green in the glass, with citrus, pineapple and honeyed notes, zesty acidity and a savory, herbal Sardinian edge." },
+      "Gramona Gessamí": { facts: "Moscatel, Sauvignon Blanc, Gewürztraminer · Penedès · organic · your bottle: 2022 · light, about 11.5% ABV", notes: "A recent blend is 40% Moscatel, 40% Sauvignon Blanc and 20% Gewürztraminer, fermented cool. The Moscatel brings the flowers, the Sauvignon the citrus and freshness, the Gewürztraminer a little spice. Gessamí is Catalan for jasmine." },
+      "Illahe Viognier": { facts: "Viognier · Willamette Valley, Oregon · dry-farmed estate · about 12.5% ABV", notes: "White peach, apricot, honeysuckle and tropical fruit, with clean acidity that keeps it from feeling heavy. Tasters often note how fresh and low in alcohol it is for Viognier." },
+      "La Miraja Chardonnay": { facts: "Chardonnay · Piemonte · details to confirm", notes: "If this is La Miraja's Cuore di Luna bottling, expect a bright, crisp Chardonnay with peach and tropical notes rather than butter and oak. The estate is under 4 hectares inside a castle in Castagnole Monferrato. Send a photo of the label and I will confirm." },
+      "Scribe Chardonnay 2023": { facts: "Chardonnay · Sonoma Valley · 13.5% ABV · TA 5.8 g/L · pH 3.45 · dry · organic farming", notes: "The winery's tasting notes are honeydew melon, slate and key lime. Scribe's 2023 estate Chardonnay is fermented in steel and concrete and aged on heavy lees, so this is likely made the same way." },
+      "De Wetshof Limestone Hill": { facts: "Chardonnay · Robertson, South Africa · unoaked, steel · about 14%", notes: "The estate's calling card, first made in 1998, grown in clay soils rich in limestone. Lemon, grapefruit and peach with a chalky, leesy texture and a long finish." },
+      "Cirelli Trebbiano d'Abruzzo": { facts: "Trebbiano · Abruzzo · organic · four months on lees in steel · 12% ABV", notes: "Pale straw with peach pit, green apple, raw almond and white flowers, plus a hint of chamomile. Light, dry and mineral." },
+      "Ravines Dry Riesling": { facts: "Riesling · Finger Lakes · whole-cluster pressed, steel, six months on lees · 12.7% · 3 g/L sugar", notes: "About 71% comes from White Springs vineyard on Seneca Lake. The winery describes a current of flint through a succulent, dry wine, and reviewers find lemon, apple and wet stone." },
+      "Micro-Cosme Sauvignon-Viognier": { facts: "Sauvignon Blanc and Viognier, about half each · Vin de France · stainless steel · 12–12.5%", notes: "An unusual blend from Louis Barruol of Château de Saint Cosme in Gigondas. Citrus and melon from the Sauvignon, apricot and flowers from the Viognier, with a rounded texture and a mineral finish." },
+      "La Miraja Alterego Viognier": { facts: "Viognier · Piemonte DOC · La Miraja (Eugenio Gatti), Castagnole Monferrato · your bottle: 2025 · 13% ABV", notes: "The back label gives the vintage and alcohol but no tasting notes, and I could not find a published tech sheet. Piedmont Viognier is usually floral and stone-fruited. Made by the same estate as Cuore di Luna, and imported by The Piedmont Guy." },
+      "Banyan Gewürztraminer": { facts: "Gewürztraminer · Monterey County · stainless steel · 2025: dry, 0.5 g/L sugar, pH 3.37", notes: "Picked on August 29 at 21 Brix from a cool site to keep acidity high, with a little malic acid left in. Lychee, rose, honeysuckle, peach and a touch of spice. A father-and-son project." },
+      "Fratelli Ponte Roero Arneis": { facts: "Arneis · Roero DOCG, Piemonte · San Damiano d'Asti", notes: "Pale lemon, with lemon, apple, spice and white pepper, medium body and medium-plus acidity. Reviewers also find melon, pear and a meadow-flower note. Roero Arneis is normally made without oak." },
+      "Terredora Corte di Giso Falanghina": { facts: "Falanghina · Irpinia DOC, Campania · from the Corte di Giso vineyard in Gesualdo", notes: "Citrus and green melon with fennel, mint and apple, lively acidity and a slightly saline finish. One taster blind-called it a Muscadet on lees or a Loire Sauvignon blend." },
+      "Secateurs Chenin Blanc": { facts: "Chenin Blanc with a little Sémillon and Grenache Blanc · Swartland · screwcap", notes: "Badenhorst ferments it in a mix of foudres, concrete, steel and old barrels. Flinty, with honey, orange blossom, white stone fruit and a textured, slightly bitter finish." },
+      "Cade Sauvignon Blanc 2021": { facts: "Sauvignon Blanc · Napa Valley · 14.2% ABV · from Howell Mountain's PlumpJack-owned Cade", notes: "Guava, green apple, lemon, lime, white peach, lemongrass and orange blossom. Sources disagree on the vessel: Wine.com says stainless steel, one retailer describes steel, French oak and concrete. Weightier and riper than typical Sauvignon." },
+      "Elizabeth Rose Chardonnay": { facts: "Chardonnay · Napa Valley, Yountville · organic grapes · 12.5–14%", notes: "Only half the juice is barrel-fermented, in neutral oak. Stone fruit, green apple, Meyer lemon and blossom, medium-bodied and lifted. The family has farmed here since 1903." },
+      "St. Innocent Villages Cuvée": { facts: "Chardonnay · Willamette Valley · 13.5% in 2023 · medium body", notes: "I could not find a tech sheet for this bottling. One collector calls it one of the best values in Oregon Chardonnay, better than many wineries' reserve bottlings. Worth noting: a reviewer of St. Innocent's Freedom Hill Chardonnay found that bottling heavy and low in acid, so the house style leans rich." },
+      "Bezel Chardonnay": { facts: "Chardonnay · San Luis Obispo Coast · 13.5% ABV · minimal malolactic", notes: "From the Cakebread family. Lemon zest, Granny Smith apple, pear and vanilla, with white peach in 2024. Barrels are chosen to lift the fruit rather than dominate, and the acidity stays lively." },
+      "Trefethen Eshcol White": { facts: "Chardonnay · Oak Knoll District, Napa · 2023: 13%, TA 6.5 g/L, nine months in neutral oak", notes: "Estate fruit from Trefethen's Main Ranch. The 2023 tech sheet lists zero new oak. Lime zest, melon, apple, honey and pear, with a bright Meyer lemon finish." },
+      "Buehler Russian River Chardonnay": { facts: "Chardonnay · Russian River Valley · 2023", notes: "Papaya, mixed citrus and candied ginger on the nose, then Anjou pear, jasmine, spiced apple and lemon peel with zesty acidity. Earlier vintages show toasty sur lie notes. I did not find the 2023 oak regimen." },
+      "Decoy California Chardonnay": { facts: "Chardonnay · California · about 13.5–14% ABV · Duckhorn's value label", notes: "A rounder, oakier style. The winery notes juicy mango, pineapple and vanilla over bright acidity and sweet oak, and an earlier vintage saw eight months in used barriques." },
+      "Cline Viognier": { facts: "Viognier · Cline Family Cellars (County Collection) · Mendocino County · your bottle: 2024 · 14.5% ABV · vegan, sustainably grown", notes: "The back label says Mendocino brings out the minerality and aromatic complexity of the grape, from family farmers growing since the 70s. The winery describes the 2024 as having the rich texture of a reserve Chardonnay with a Viognier fruit profile: ripe apricot, juicy pear and tropical fruit lifted by citrus, with hyacinth and elderflower and a fine acid structure. A reviewer scored it 90 for apricot, peach, orange blossom and spice with a soft, rounded texture. The label lists 14.5% alcohol, higher than most of your loved wines. I couldn't find the oak regimen for the 2024." },
+      "William Hill Chardonnay 2024": { facts: "Chardonnay · California · 2024 · bottling to confirm (William Hill also makes North Coast and Napa Valley versions)", notes: "The 2024 California bottling is described as white peach, baked apple, vanilla cream and caramel, smooth and slightly rich with a long, silky finish. Earlier California vintages were aged on French oak with full malolactic, and the 2022 Napa Valley was barrel-fermented with full malolactic. I haven't found a 2024 tech sheet, so oak and alcohol for your bottle are unconfirmed. A rounder, oakier style, in the same lane as Decoy." },
+      "Pine Ridge Chenin Blanc + Viognier": { facts: "80% Chenin Blanc, 20% Viognier · Clarksburg and Lodi, California · your bottle: 2025 · 11.5% ABV per the winery (one retailer lists 12.5%) · stainless steel", notes: "The winery describes the crisp, honeyed fruit of Chenin Blanc with the plush body and juicy stone fruit of Viognier. Retailers list honeysuckle, citrus, tropical fruit and green herbs. Jancis Robinson's note on the 2024 says it is steel-only with malolactic blocked to keep the acidity, fresh and lively for its alcohol. The 2024 had acidity of 6.75 g/L and about 5.5 g/L residual sugar, so it is dry to just off-dry. James Suckling scored the 2025 a 91. Check the label for the exact alcohol." },
+      "Standing Stone Viognier": { facts: "Viognier · Standing Stone Vineyards, Seneca Lake AVA, Finger Lakes · vintage, alcohol and winemaking to confirm", notes: "Standing Stone sits on the eastern slopes of Seneca Lake and is made by the Hermann J. Wiemer team. I couldn't find a tech sheet or tasting notes for this Viognier. An older winery profile says its white wines are made in stainless steel, but I haven't confirmed that for this bottle. Send a label photo and I will fill in the vintage, alcohol and notes." },
+      "Standing Stone Gewürztraminer": { facts: "Gewürztraminer · Standing Stone by Hermann J. Wiemer Vineyard · Finger Lakes, Seneca Lake AVA · your bottle: 2024 · 12.5% ABV · estate grown and bottled · wild ferment, partly in large-format barrels", notes: "The back label says it was partially fermented in large-format barrels, to capture the site's ability to express both the power and delicacy of the variety. It also lists herbicide-free farming, wild ferment, no fining additives or adjustments, and vegan, with estate grown grapes and SO2 as the only ingredients. The label gives no tasting notes or sweetness level, and I haven't found a tech sheet. Gewürztraminer usually brings lychee, rose and spice. Large old barrels add texture without the oak flavor of small new ones, and at 12.5% it sits well within the range of your loved wines." }
+    };
+    // Reds go here. Each entry: { name, place, r: "loved" | "liked", lane: "rlight" | "rmed" | "rbold", color: "red" }
+    const RED_BASE = [];
+    const WINES = BASE.concat(RED_BASE).map((w) => ({ ...w, color: w.color === "red" ? "red" : "white", r: ratings[w.name] || w.r, ...(NOTES[w.name] || {}) }));
+    const active = WINES.filter((w) => w.r !== "disliked");
+    const loved = WINES.filter((w) => w.r === "loved").length;
+    const liked = WINES.filter((w) => w.r === "liked").length;
+    const dislikedN = WINES.length - loved - liked;
+
+    const dotStyle = (color, lane) => {
+      const base = "display:inline-block;width:12px;height:12px;flex:none;box-shadow:inset 0 0 0 1px rgba(33,26,27,0.24);background:" + color + ";";
+      if (lane === "floral" || lane === "rbold") return base + "transform:rotate(45deg) scale(0.78);border-radius:2px;";
+      if (lane === "round" || lane === "rmed") return base + "border-radius:3px;";
+      if (lane === "rich") return base + "clip-path:polygon(50% 0,100% 100%,0 100%);";
+      return base + "border-radius:50%;";
+    };
+    const IMGS = {"Standing Stone Gewürztraminer": "data:image/jpeg;base64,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", "La Miraja Alterego Viognier": "data:image/jpeg;base64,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", "Illahe Viognier": "data:image/jpeg;base64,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", "Buehler Russian River Chardonnay": "data:image/jpeg;base64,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", "Micro-Cosme Sauvignon-Viognier": "data:image/jpeg;base64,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", "Cirelli Trebbiano d'Abruzzo": "data:image/jpeg;base64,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", "Decoy California Chardonnay": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCACoAIADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgMBBAUABv/EADcQAAIBAgQFAQUHAwUBAAAAAAECAAMRBBIhMQUTQVFxYSIjMoGRBiQzUmKx0RQ0oRVCcsHw4f/EABgBAQEBAQEAAAAAAAAAAAAAAAIDAQQA/8QAHxEBAQACAgMBAQEAAAAAAAAAAAECEQMxITJBEhMi/9oADAMBAAIRAxEAPwDz/DR7pfE16W0yeGj3KeJr0hoJHFXOrCRyxSRyyqIhtDEEQhvJ0oKED6QbwhBSF8p0iSIaUTCEEQhJ0nTpPSQZjQmZvGUV8C+YXtqJpHaZ3GP7KoJuPbKweHD3KeJq0tpm4JMiKp3GhmlTnVjE81hI5YlI1d4kzBJEEQhBSgha8K/rBhCClBSZEGpUFOmzsbKNSYaRo2k20nnanHKlRzyxlQbG17y/w7ifPqCnUIJbY2tJ2q/iybam07zOkGEQtM3jB+6t5E0jtMvjJ+7W9Y8PaMrMojWXqfSVqYllJ1SaStPSNWZuLw2KduZhcRkbqjfCf4mfV4njsKcmKDUm6HIGU/OLWwelEK4G5Anjhj8a2q1WqKeqtaBRdSbsGZ/1E7wWaUxx29rzEH+5frCVlOxBnkFroXICAfqO4gnElbMoIH5r/wAQa30X5e0Fpm/aCoUwGVd3Npi0+KV6FstViP1a3jn4t/XVKFOoijKxvrowItB57L86rPwdLEYrEcnDAFgL6mwtLw4fxVGBNEjIb+yRNLB4PD4Wrz6AIcjW5vpNmmwdAw2IvBbDuVrM4fxgVqgw+JQ0q97C4sGmodrzmVSQSASNjacYfDANtK1bCHGewOmssttGcPHvn8SnH7QMunnKXwiPSJw5zUkPcAx6zrsQNQw3SnWQ06qqyncEXik1I9dvWMFj0vbdYWsavgl4dUFgThHOh/Ie0rYzBuSalG1RT2+L/wCz0pRatMo4Dq2hEycRwivSzPgqtxvkbf5SdtnRyTLW/jC59YMKeQs19AV1jBTxKsr1sNUNLqoFriXGbFbVcG7W/QZHNZRY4WuvgGZ/S61YU4pLuXSzRwWExFIFGZSB1MWeHolYHmHSI5oBDLSrqw6kGQ1etVIUI5J/SYLuxSSy9tQYrJcA6DWb+GBGHp3GuWYfCOGOzmpi1ZcpBCsN56EZcpuQG0yjvJa0WWvjtJBksLW19oi9oN7/AFtMED7R/DvxHPoIhtpY4aNXMrx+wZ9PPBQpKjYGwjFgsPbbzCE7K54NVHTSMCn0MUjodA6k+hjhBSSAT1MMX7yBCEnWwQLf+MkM3b/MEQhBTgrk9JIZh2+sgQhBSiMx7/S8ZS9k3uQbb21/zIEICClEWOttL9b6n5yAtv2A6CHBM80LSzw7Z/MqtLnDh7tvMrx9jn08634jeYS9IANyT3hrvOyuWKHCKNKpRxGemrfeKm6+sY7vw3GUVzFsJXbIAxvy26WPaRwT+2qnvXqfvJ46C9DD0l+N8QgX/uC9kiuWf7QUaOdxTaiWZQxAJ17S/UwmdbJXr0z3WoT+8za4Z/tKgR8jDDnW1+s0qC4xcQRWqU6lHLoVXKwPrBSgq2IZayYegA1ZlzEtsi9z/wC1hHCu41xVcN3UgD6WlHh1XNxriSv8YKBb/lAmuLSeXg4z8DWxiY2rhMQOaiKGWsBbQ7A+stCs9d3TDkKqHK1Qi+vUAdYWKc0sLWqJ8SozDyBEcDy/6ThiDe6XJ7m+v+Yb1somvh8coL4bGZ2GuSogs3zG07DY+rjsFW5IFLF0tGRhexmgvzmbRp8r7Q1Su1TDhnt3vaBqxwnFnGYGnVcg1NQ9haxHSOos7vVYteneyC3bc/WZgz4DitWhTBCYwZqfZX6/zNZEFNFRdlFhPXXxsQ0u8O/CPmUml3AaUfmY+L2HPp5mnqo8RqxVHVB4jROyuaK+Fw1XCKyUmSojMW9u4IJ32j0w5auK9ZgzqLIFGiX38n1jBDEnTZ70K6cbOL5LPSFHIMpF7+JcbGMoH3TEkkgGyDT13jxrCEFbGZxLB16eMTiGBAaqoy1Kf51/mWsNxTD1ls7Gi/WnUUgiWwYQgpxCMtdWFiUItciwMyMI1TgdRsPXVmwTNenVUXyehm1CAgImnjsNUA5dZahPRNSflDw1FhVq16gtUq2FvyqNh/3841QBsLeIQgpM7FqzcawRCMVRHuwBsCdtZomdOMytgGlvBn3IlRpYosEw1zK8PsHJ087R+AeI5YigboPEcJ21ywetjbfpEfBh6hXOKgpak33t+8eukMSZlJWZTWL7IFsoN+kkV3GFzH8VXCMMvW4G3gx1gdwPpJ5aG91GpzHTc94KULWu7UKbgC7uFF+xNrw/6kqtS63dHCWB0JNrfvC5NMqFy2GbNoba94Qo0+WUy6E3Pqe/mCnHCqwd0YDOqZxbYiTRxHNtZbewSwJ1U9pK0UGfViXFixOtvMIUUDFwLMVyE36QUkYfEc3KMuU5bsDup0/mcmKL0KlRQDy227r3+kNaNMEm3tFMl76kQ+Uhzezo4APqBJ0oJM2QZrX62k9Z3ScZjQPKmKxWWmEBlp9pi12JqN5nRwT/AEny9Iw/4an0jxK2EPuU/wCIlkTsycuIxOpucl6h1AudNpyw5Kqwta3uDVKkZQbr10jmqCnTLtewFzByqwKkCx3HeSaSNTNMj2TuJOlBvVWllzE+1oNIZcLa532HeA1JajIWF8puB0hsgYqdQy7HtBTgs65c+b2e8MOuTPcZe8VyU5Ipa5Rb+YaIAgTcDvJ0pozOoUsToIRZVZQTYsbCAKahOWPh7Q2UG1xe3+ICFOnTpjxdTaYVU3dvM3K3wmYLH2j5nTwfUuROD/BT/iJZEq4I3w9Mj8olkTsycsMEYItYclVYIQxAEMSdKO5qAsCwBUXN9NIQqJYHMNTYRLYZahqZmY8wAeLdpP8ATaAZ9DUNRgR8RveCnFlSCSLgkbwxE0qPLq1HzE57aHpbrHASdKDAtJEgSRJ0kyDJkGY0rEG1NvEwGOs3MUbUX8TBnVw9VLPtU4PjVKCg5sR8PrNhZ06dON3PLmymsjFhzp0GRxIhidOk6cGsITp0nSg1hidOgy7OJEKdOgpR06dOhjVTiFQJh2ufi0EwvBnTp1cPrtLLt//Z", "Fratelli Ponte Roero Arneis": "data:image/jpeg;base64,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", "St. Innocent Villages Cuvée": "data:image/jpeg;base64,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", "Banyan Gewürztraminer": "data:image/jpeg;base64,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", "Scribe Chardonnay 2023": "data:image/jpeg;base64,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", "Cade Sauvignon Blanc 2021": "data:image/jpeg;base64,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", "Neyers 304 Chardonnay": "data:image/jpeg;base64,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", "Savvoglou Tsivolas Assyrtiko": "data:image/jpeg;base64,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", "Cline Viognier": "data:image/jpeg;base64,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", "Uni Fiano": "data:image/jpeg;base64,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", "Argiolas Costamolino": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCACoAIADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAwABAgQFBgf/xABAEAACAgECAwQGBggEBwAAAAABAgADEQQSBSExBhNBUSIyYXFysRQjM1KBkSQ0NWJzocHwQmPR4RUlRFOCk6L/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQMCBAX/xAAfEQEBAAICAgMBAAAAAAAAAAAAAQIRITEDEgRBUTL/2gAMAwEAAhEDEQA/AOYs1GPfKGouJcZhB6RgNQM2oPMyWPbqzt0t6XS36qwJRUzk+Qm9pOyGsuIa6xKR5dTNns7QtGirCgAkZJ85vV9IbZYOn7GaVcG7UWufYAJpVdmuGp1qZve801hFmQoJwHhijlpEPvzCDgvDsfqdX5S6JIQCiOEaDoNLWPwkW4Noc5FAHuJl+MYDbG1HZ7Q3KVxYoPk0xbuw9C5On1TqSc4dczsDBsY5dFee3nfEeynEKedYS5V+6ef5TndXRbQCtqMjA9CMT2B5hdo9DTrNBd3ijcqkq3iCJqZMXF5fmMYo2ZVNo6Vi+5jFaN2orH7wi4fhgw8ZJ0I1lPkXHzkp/S9/iPR+GLtpQeQE1a5m6EYRZo1zJrCwgglhBECF1eSO8TI8MyYdfvD85wvGa2TieoZCSptI9E9D5GA+tQDf3iA+Jzzk/atzCV6DuHnG3A5wQcTz7vXH+Nse1iZ1HZbJ4c7HOTYep9gjmVtK46jWYwTQrQTTbALzL4ycaDUH/Lb5TUeZHHTjhup/ht8o4VeV9ZEiPFLoi02tUwImpoV+mXI33WBmTidBwBB3RbxzMZfqmF+ndaP1BNCuZ+k9UTQrklB1hBBLCiAeddodTbp+P67unZMv1U+wQXDNUz2mq6zAtBAZzy3eZhuMmt+P6/vASA/IDqTiZTAoxUZ9E8jPTx8eOXikv3Hk5eXLHy2z6rpG4ZcELd5TkdFVslpv9l/2Yf4jTjtJxAORXqMlD4jwPnOy7NWpdobGr/7pB9pxzM4/N8eeLVldfx/l5ea3HOarUaCaFaCeQdQL9JjdoTjhWqP+WZsvMPtJy4RqvgMc7K9PMY3STkXxiXREODNngFwBNZPPPKYuYXSWNXqqypx6Q+cxZuNzivU9J6gl+uUNJ6g90vVySqwsKsEkIIGpngvDnve99JW1th3MxySTCDg/Dh/0On/GsGWxJR+1/WPXH8UW4Nwxhz0Gm/8AWBDaXR6fRIyaapakY7iF6ZliMYbtP1k5kQaCcQpg2iCu8wu0/wCx9V8M37BMDtT+ydR7QPnHj2WXTzZlxAsectXjaJVPWXqEGNZAyY9PK+v4h84eznALytQ/vCZileq6ZglQZjgAZJMtDU0JUtjWoEbo2eso0sBp0ZvVXBPulqu+lbltLoqMhCuTgZzz5+3+kiquNqKaq1sstRUboxPIyT63TUsqWX1ozDIBPWUE2LWjpcmn+sdqC49AqeoPsPM+cspYbjw6zZs3ljt8vQMAvB137Nw3Y3Y8cecmGUsVBG4AEjymKbLBqv8AiPdfUh9nebx9j0PL4vShLbfo2rv4gQWQP3DgeIAGP/vI/wDKGg1gytnaQdpwceB8oGvV6e19ld1bv91WBmaKrNPTqqX3Oziu+0LzLAnFmPylnXWUW6VFoet7GKmjYQcHPUY6ADr7IBaaxAGJcAIcMc9D/ZEgzKdwBHonDc+hlO91NPEVDLu771c88eh4SFitVbrNTWCcWsLFH+JQo5+8fLIiIe2+pSimxQX9UZ6zC7Vfsq78PnNIOi1NW/r2VpsH3htGMe45mX2vDnhFoQEsSPnNY9xnLqvOdQxZ8eUCYW1GQ+mCD7YIy9SjUY12cjyMq2JssXByMjnHY4OJJG9IZ85OcK3l6dofsU+ES8pyOagr7eko6D7BPhHylh27y2ugerjfZ8I6D8T8jJ1tcrZLlOQGAPMMPGWBzx7JQqs/5jaBnb3KFuXjk4/lL4iNIKNu3A24xjHKPtXGNox5YiEibAHCDJY8yB4CBCY55xz84Naq0ZmStFZupVQCffCGRgECibi2xdx6nAyZFpMEMMqQR5iRaBAWdJl8TCtXh+mZps6sxUHJHWc/2r1H0bh/eD74E1j2Vc5x+ii2ksgAYTlSJf1evsvyM4WUTLpLNvXMip9Ie+Ss6QaesPfMNvU9Bn6PXj7o+Ut0Kai7FN1jnPXly6DMqcP+wq+EfKWK9XhgGr5FgvXzz/pJVQWlbqHsc1h2c7mYHrgcgPZ0H5mHW+xcDuSc8/R6D++Zga9Zp3K7QTn2dOWZYGqqwpG4hsdF6cs8/wAjMg5vsIG2ps4HU45np+HnI02Grf8AVOx5lnbqx6dP7wMQg1VJUnvAADg58OWflJi+so75ICDLZBBA90DR+kN6W6pgFHPxyfZIWW2WIV7t05HdjrgeA9p6Q6XI7bVbnz5YwR4QZ1KMiNWRmw7UyORMZArdYCa66cbAARk4HkB7P6e+Jn1B6VhffHq1FKou3eQSSWK9TnqfxMTapdgYKSCM9R5ZAgAFpes8sKD1nO9uf2UPbaJ0q3ra5VQcYzn8cTA7Xac6rQrWGAPeAjMcsnLNm+HnJEgZc1Wiu0/2iHHmOkpmXl2l0O0VNZewAecdxgx6WKNymW3p3Dv1ev4R8peKjlitXz1zKHDv1er4R8po1yTZgtYIzp3U8/V/2kx3Gc7GBPM8iPDHyMKsIDA1datLYQuGJGfPxGD/ACk8Umqws7sLRtZieeMf7w8flFoK9baetjYGYsRzJyc5x/oJEVabAfDN6RIJPPPI5/kJaihoKirQmNlT4HIDBxzj4AxtoOQMc/KWTINDQDfpOZ7YMV0dZBwe8/pOlecv2zP6HV/E/pGTn6dccbbQHX2yFvDdJrMmlu6c+HhKgMIrEHkYta6b4vaoG798kYA6xmI3chGqOEPtkSZWJPSuGHOlpP7g+U0q5l8JOdHR8A+U1K5itDLCCDWSV1LlAwLL1APMRASSkRHgD5jRRQBjImSMi0AE/Scr20P6LT/E/pOqfpOT7an6igfvn5RhyYMmDBiSBg0qqCq4kWPOTcwRM3EnpXBznQaf4BNVJidnb01HDaCp5qu0jyM20mGy1AG1bGywrOdufW5YxK+mDaZ7skGzuQxJ8WyxP8+UuhVLAkDI6SexWzlQdwweXUeUAr1ap9npAbmtFanp1Gckfn7+UJZqGrBGUdhYiEAEY3EdfzkzRUwIKDmAD+HSL6NVg5XOWDEknmR0+UAG+rYae3UIoKVsw2+JAOD+MIl5/SC+NtVhUY8QAD/WS7ivcW2+sdx8ifPEXcV5Y7Blzlvaf7AgFX6Ra1ALD6ytytiA7SR7PwIMuNH2jOcDPnGMAE/Scj21+y0/xH5TrnHKcX2y1KWXVUIQWryWx4QDmo8bEcQrSq5giYopSJVt8P11+g0lNtDY9I5HgZ03D+1elswuqBpfz6iKKZ0JW/ptbptQAab63z5GWhFFMtRISUUUDPGiigDOyoMswA9pmfq+M6HTA771J8l5xRQJz/Eu072qU0qd2vTces5fUg/SLNzFjnqYooCdhYixFFE2/9k=", "Alice Verdeca": "data:image/jpeg;base64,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", "Pine Ridge Chenin Blanc + Viognier": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCACoAIADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABAACAwUGBwH/xABBEAACAQMBBAcFBgMFCQAAAAABAgMABBEhBRIxQQYTIjJRcYFhkaGxwRQjQlKS0Qdy4SQzQ1OCFSU0YmOTlOLw/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAHxEBAAICAwEBAQEAAAAAAAAAAAECETEDEiFBIlFh/9oADAMBAAIRAxEAPwDJ3eqN5VTVbSHetwfFaqaiumltkeFSQ86iJHiKItY3ckIjN5AmqKDH515yo5dl30v93ZXL+UTftRMXRnbUvd2Zc+q4+dLMHiVSK9IxV7H0L285/wCC3f5pVH1ouPoFttx21tk85s/IUdoGJZarSBt63T2DFXqfw62m3eurRfVj9KPt+gNzHGEkv4eP4Y2NTa0CKyxN+MoD4Ghf8Ouhyfw+6xd19o4/lh/rTF/hzbquG2jMfKJR9aO8DrLnOKaa6Of4d2K8b65P+lajfoBYAaXdz7l/ajvUuksPaR70fkae0YGlG7U2f/si/ltUZnRcMrHiQRQqsucmuiuJhzWzEystjWov5re3buk9v+Uca2tv0d2THquz4T7WBb51m+hCZNxOw7gCj11+la2GDrBvNu5Ouq5+tcdpw7ohPFZWEHctraPyjUUWk8CaCSNfIj6UPHbKOYHkij6UQkIH439Gx8qhSQXUZ4OT5Amnicco5T/oNNWFTxLnzc/vTxBFzjB89aAXX4/wn9cD60jdD8qjzkWniKMcI0/SKkVVHAAeQoCAXRPAR/rJ+QpGeQ8Avojn6UUDXhoAQvOeR9Ij9TUbGc83/Qo+tGmmMKAAdZzxZ/eo+lQSRTEd9v8Auf8ArVi1QSUEw/Sq1zcxSN3t0qSdc4OfrVA0AHFa1PTHKC3cfmI+FZ1HDiu/h9pDzufMXladC237GVP+qM+7+lbKLgAKw3QlignQ+Kt8TW5iNcdtvQroSlSrWcjiuZby4jtndXhvVbrDIcLGVBK4zrnXSrKeWWPbtjGJXEE0chKZ0LLjFLB5Wy1IBVPtGG7a8jexuGSVYywic5jkwQMEctDxFP2NeLeXV0TFJDMqoJYpCew2uccsHQ5FLAW3np504Vl7RFO2Nr25+zmISRsRMeCEdoL4VpLWSOa3jeIloyvZJzqPWiYCKTaEEV4toRIbh1LKgQ9oDiQeFOsr6C/SQwMxMTlHVlKlW8CDVXtOGZukVhLCJFVYpEeRI94JnhnTFT7CjuLVJra6tSkokLNcLqs+fxZ5H2UfAMgvYbieaGIsZIcCQFSN0nhxoZtpqXukS3mdrXHWABc6jOmuulNsraeLbG0J2iKw3G4UYkZyowdKYtldx320J4zCq3QULvMSVIGMkY18s0B620o5mtUtcSG6QyIxOAEHEnnxIGKguLqdJ7aJkRGmDZBy2CCNMjkQeNSJshLeOyEEpWSzQorMu8HU94Ee060xdlxxRQIJJPuVcAggZ3uNHg9Zrp8CLGB1JBWX6GsfDd8n0PiK23T1M7IDeEqn51z2t+O0xDHkpFttN0XfF9MvjFn3EVuoTkVz7o4+7tVB+ZGHwrf2xyqn2VlbbWBEFvFFLJKi4eU5c5PaqVrWCWaOaSNWkj7jHivlQ4dldsMSwIwvLGRUkTt10YkfGQdN7ickeGtZ9lYF9TG0iylFMijAY8QKlVV3t4AbxGCca4oFHm3GDFiQgYN46/OpgZVufxNGZSP5dPlS7DApYkHBF9FFSAUDdpIZVKBj2dMAnXPs4etTAurTqEckklTy4Dn50dvRgSCBjUa8NeNMeWNcbzqN7hrxodLV+rWJ8bquGBXlpy8jTkhmRV7hbdKtnhxzn+lLM/w05IzjmRnFeGmtCjTCUjtAYpxqiRsKgccaIaoZMcOdAZXpwmdhynwZT8a5tXUOmKb2wrv2KD8RXLzW9NM7bXGxH3Nr2p8X3feCK6JaH7tfKub2s8ZvLaUDdcSqT766PaaLjwJFTZVRfXbhIxnAzUonIJG5zwuvHXGvhUJaIECQgFgQM8xUim3JJLA7+nE8/lwrGYlSU3e4FJUEFSSQ2QCKkkuGUHdAyHC65PEZ5VEBbdVlmBR8jLEnOeNTN1BwGPfOmCdSKMWMnuJElRMA5C8jrk+PL1owUGslsVGoYEYzqdOPH1owURn6HopUqRqieGmmnVBPcCE4IyNwt7qWgZJcRpIUY4IKj31TXF4ySxEHJXeVtc51z8hXm1ZA9w+7k743fTGh+VCSoz7raFi2ueOTpWNrzoz9vYn2BdhdcRMPdXKzXVmLDZ9yCMlULYPr+1c8jgXat6pQCPe1cDkK6uO359Z2jMgYWxIp8CDXVLNt5SfE5rk4ODXUtlPv20bZ7yKfhVXKq1VEcqWUErqM8qmigjTG6uOelRR0QlZNCFtEYhEVJQHIGakFvHkHByCWHaOhr1akFANFtCMfdjQ5qcUzIXvHFISx7u9vrjhnNLMBIK9poZd7d3hnGcV6DTBE4BPgM1TbVmXrIn3sDcOeXGrW4OIXxxxpVI1rM2BiMkAj7xuWeGBWd5nRgS+CCuZX3Tqi519teFbtpMi3yN7e10OM0d9mvSMdfCuOS5FQvZXZA/tCEg/mIrHEhFAsjQ3KyIVBjwM8+P71hl/3TYE4/tMw/SK6FDA8ZfrZusdlwADoBXL9rzvcXkpY6KxAHhg118UZjCLTgDzrpXR19/Z1sfGJfhpXNa6D0Sfe2VbHwDD41rfSa7aeLhRCUNFwohaxaJ1pxcIMk+lVd/eGOVYV3lGMsRpmgLe7CTgln6ogkrx15a1lbkxOINYXDyzthnKpnujWmCEcCzE+J0pNcLGTvQtueIOTUl3voBHbpvHiSDw8K5Z45mcyDQoRtJt18Y1bOlT2V6YVZXDOvFTzPkKBjhWEb07qsoOhZ6nDO6hYrwDwCgY/etKV6zmAfdXQnBEiTlOSqpANCEWGu80iE+ORRBN3GoCtHNjkRg1Eb3fcx3MJQnTBGR7qqZzsPFt4JDiK5btaYBz86X2S5iJMcynJ1z2TT1sYZe0jmM41KajNJrW4C7n2pdwcwDnFOI/wPIoerkLSydZMwPkB7K5bthOqv7lefWt866jEkUDhd/flbIyfjiuZ7fQtt27QcpTXVxeM7qut10Mfe2Yg/LIwrDKpdgqjLHQAc62nRlGsWa0kYdY/bA8DjOPdWt9Jq2MR0qdJFIGGHDPHlQ0DBlBHOpFgGNGOcEa6/wD3GsWgh4YpgBLGr44ZFVt1Ytb78kaZQajGOyBVjDFuOWzxUDGPCiBgjBGlRasWNnrds46rtcyM5B8QfZR3VGOVTGqscaa4AqxeCJ43RkXdfvADGaGisJImwswMZ4grr86z6TABRXcIdopYSjDQg9rX2g0+S0t5F3o8RE8GTVTR9xs+KdcNknkx4++h7fZUsDHduRukcNz+tLpOpgwfWz2eky78Z7rg8vYaLhnt7iELIFcH83H30clqgBDag8RjAPpTU2faxtvJAuffTikwFaLMq+bW4ZQPwkbw+FenZ1y4+8usDwANW+AowoAHgBUMsyLnXOOQqo44IElpFaoSgJfGrNxrnO04t7bl4+M5lIFdIkLyj8sfM1iLGAXl9cXJ1j61iD46mtY/MFEZln9hDduWm3QSg0zyNHXF3JbSJdAkvHMrH28c0JaRPZSFXG8j8GHCpdoa2snsKn41e7FqroNpNvxJNCN6KQBh60ZHcrwIIPnXOdl9JbzZcaRKqSwDgj8vI1orXpxYSALdW8sR5kAOKU1kotDVrMniR5qakWeL86++qKDpFsKXBF3EmfzArR0W0dlSDsX8B8rj+tTiVZhZCaP/ADE/UKd18X+Yn6hQK3FgeF5F/wCQP3p32mwXvXkXrcD96QGiePk4PkCa8Nwg/N+k/Wq99qbHj/vL+29Zs/Whpek/R+AZ+1wsf+RC30p4kZWxu14Kuf8AUPpml1szd1Men7/tWbn6f7KiBEEdxMfYgUfE1Wy/xBmm3ha2UceODSMWPuGKfSS7Q2hhlfvv6cf6UBtDamzdljNzcLvjggO83oBwrBX3SPat7kS3bqh/DH2B8KqZQWK82JqooU2XXSDpfPtFWgtVNvbnQnPace3wr3ZV2ItjBR399hWYbjirGxc/Z2XPA0XrGDpPryG5aM4PaXwNT3DRTWkxTQ7uceooMEeFTW676zr4xNj01p4+lnzAGTurTOdSyDsiozxrSGZrd00wVI3dqMcaZPRgch7qdv8AsFMJpZoB+a9J0pgNO5GgFmprU/eY8RQ+amtietFEiBgGtOyFdWJwAaZv4rxjvjHDNR9XkLcDEz48aJsTlGFQ3YUSdmrPYVibqGduBUjFK+lU2DlXdc1LYsFuU3u6eyfI6UqVL4I2Gu4zFL1Z/DpQx40qVXXSLbeHumoxxpUqpJHiaVKlQHo4V75UqVAIVJC27ID6UqVAFNoa8XJ4UqVSpBLo5J1rW9GE6rZ2+RrIxb04UqVZcumnFt//2Q=="};
+
+    const chipBase =
+      "display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:8px;font:500 14px Roboto,Inter,system-ui,sans-serif;letter-spacing:0.1px;cursor:pointer;";
+    const chipStyle = (on) =>
+      chipBase + (on
+        ? "background:#F4E4E6;color:#4F3A3E;border:1px solid #F4E4E6"
+        : "background:transparent;color:#524345;border:1px solid #9D8F91");
+
+    const ratingSeg = [
+      { key: "all", label: "All", n: active.length },
+      { key: "loved", label: "Loved", n: loved },
+      { key: "liked", label: "Liked", n: liked }
+    ].concat(dislikedN > 0 || ratingSel === "disliked" ? [{ key: "disliked", label: "Didn't like", n: dislikedN }] : []).map((c, i) => {
+      const on = ratingSel === c.key;
+      return {
+        label: c.label,
+        n: c.n,
+        on: on,
+        style: "min-height:36px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;" + (i ? "border-left:1px solid #9D8F91;" : "") +
+          "font:500 14px Roboto,Inter,system-ui,sans-serif;letter-spacing:0.1px;cursor:pointer;background:" + (on ? "#F4E4E6" : "transparent") + ";color:" + (on ? "#4F3A3E" : "#524345"),
+        pick: () => this.setState({ rating: c.key })
+      };
+    });
+
+    const pool = active.filter((w) => colorSel === "all" || w.color === colorSel);
+    const colorChips = [
+      { key: "all", label: "All", n: active.length },
+      { key: "white", label: "Whites", n: active.filter((w) => w.color !== "red").length },
+      { key: "red", label: "Reds", n: active.filter((w) => w.color === "red").length }
+    ].map((c) => ({
+      label: c.label,
+      n: c.n,
+      on: colorSel === c.key,
+      style: chipStyle(colorSel === c.key),
+      pick: () => this.setState({ color: c.key, lane: "all" })
+    }));
+    const noRedsYet = colorSel === "red" && WINES.filter((w) => w.color === "red").length === 0;
+    const laneCount = (k) => pool.filter((w) => w.lane === k).length;
+    const laneSorted = (colorSel === "red" ? redOrder : colorSel === "white" ? laneOrder : laneOrder.concat(redOrder))
+      .slice()
+      .sort((a, b) => (a === "open" ? 1 : b === "open" ? -1 : laneCount(b) - laneCount(a)));
+    const laneCols = laneSorted.filter((k) => laneCount(k) > 0).map((k) => {
+      const on = laneSel === k;
+      const dim = laneSel !== "all" && !on;
+      return {
+        label: lanes[k].name,
+        count: String(laneCount(k)),
+        on: on,
+        pick: () => this.setState({ lane: on ? "all" : k }),
+        wrap: "flex:" + laneCount(k) + " 1 0;min-width:112px;display:flex;flex-direction:column;gap:10px;padding:0;margin:0;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;opacity:" + (dim ? 0.4 : 1) + ";",
+        seg: "display:block;height:" + (on ? 14 : 10) + "px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(33,26,27,0.18);background:" + lanes[k].color + ";",
+        dot: dotStyle(lanes[k].color, k)
+      };
+    });
+
+    const openProps = (w) => ({
+      isOpen: !!openMap[w.name],
+      chev: openMap[w.name] ? "Hide details ▴" : "Details ▾",
+      toggle: () => this.setState({ open: { ...openMap, [w.name]: !openMap[w.name] } })
+    });
+    const rateBtns = (w) => [["loved", "Loved"], ["liked", "Liked"], ["disliked", "Didn't like"]].map(([k, l]) => ({
+      label: l,
+      on: w.r === k,
+      pick: () => setRating(w.name, k),
+      style: "min-height:36px;padding:0 14px;border-radius:8px;font:500 13px Roboto,Inter,system-ui,sans-serif;letter-spacing:0.1px;cursor:pointer;" +
+        (w.r === k ? "background:#F4E4E6;color:#4F3A3E;border:1px solid #F4E4E6" : "background:transparent;color:#524345;border:1px solid #9D8F91")
+    }));
+    const dislikedCards = WINES.filter((w) => w.r === "disliked").map((w) => ({
+      name: w.name, place: w.place, facts: w.facts || "", notes: w.notes || "", rate: rateBtns(w), ...openProps(w)
+    }));
+    const cardsAll = ratingSel === "disliked" ? [] : pool.filter(
+      (w) => (ratingSel === "all" || w.r === ratingSel) && (laneSel === "all" || w.lane === laneSel)
+    ).map((w) => ({
+      name: w.name,
+      place: w.place,
+      laneName: lanes[w.lane].name,
+      dot: dotStyle(lanes[w.lane].color, w.lane),
+      laneColor: lanes[w.lane].color,
+      imgStyle: IMGS[w.name] ? "display:block;width:100%;height:100%;background:url(" + IMGS[w.name] + ") center/cover no-repeat" : "",
+      hasImg: !!IMGS[w.name],
+      noImg: !IMGS[w.name],
+      rate: rateBtns(w),
+      ...openProps(w),
+      facts: w.facts || "",
+      notes: w.notes || "",
+      badgeLabel: w.r === "loved" ? "Loved" : "Liked",
+      badgeStyle:
+        "flex:none;font-size:12px;line-height:16px;letter-spacing:0.4px;font-weight:500;padding:4px 10px;border-radius:8px;" +
+        (w.r === "loved"
+          ? "background:" + lt(accent) + ";color:#fff;border:1px solid " + lt(accent)
+          : "background:transparent;color:" + INK + ";border:1px solid #9D8F91")
+    }));
+
+    const filtered = ratingSel !== "all" || laneSel !== "all";
+    const LIMIT = 6;
+    const expanded = !!s.showAll || filtered;
+    const cards = expanded ? cardsAll : cardsAll.slice(0, LIMIT);
+    const canExpand = !expanded && cardsAll.length > LIMIT;
+    const canCollapse = !!s.showAll && !filtered && cardsAll.length > LIMIT;
+    const showingText = "Showing " + cards.length + (cardsAll.length > cards.length ? " of " + cardsAll.length : "") + (cardsAll.length === 1 ? " wine" : " wines");
+    const histOpen = !!s.histOpen;
+    const scorerIntro = "A rough heuristic built from the " + WINES.length + " wines you've logged: a nudge, not a verdict. Tick whatever you can confirm from the label or the producer’s tech sheet.";
+
+    const SUGG = {
+      "Neyers 304 Chardonnay": [
+        { name: "Domaine Louis Michel Chablis", meta: "Chablis, Burgundy · Chardonnay", why: "The classic unoaked Chardonnay. Steel only, native yeast, no barrels for decades, about 12.5% ABV. Stony and precise, the style 304 nods to." },
+        { name: "Domaine Louis Moreau Chablis", meta: "Chablis, Burgundy · Chardonnay", why: "Steel-fermented with native yeast, full malolactic and about ten months on fine lees. Apple, pear and flowers, a little softer than Louis Michel." }
+      ],
+      "Savvoglou Tsivolas Assyrtiko": [
+        { name: "Domaine Sigalas Santorini Assyrtiko", meta: "Santorini, Greece · Assyrtiko", why: "The benchmark. Unoaked, citrus and peach with a mineral, saline spine. It runs about 14.5% ABV, higher than most of your loved wines, but the acidity carries it." },
+        { name: "Gaia Thalassitis", meta: "Santorini, Greece · Assyrtiko", why: "Steel-fermented, lemony and mineral with distinct salinity, around 13%. The more affordable way into Santorini." }
+      ],
+      "Diatom Chardonnay": [
+        { name: "Chehalem INOX Unoaked Chardonnay", meta: "Willamette Valley, Oregon · Chardonnay", why: "100% steel-fermented and aged, so no oak at all. White flowers, citrus zest and a lean, lively palate. Vintages have run about 13% ABV." },
+        { name: "Mer Soleil Silver Unoaked Chardonnay", meta: "Monterey County, California · Chardonnay", why: "Steel and concrete, never a barrel. Wet-stone minerality and citrus. Fuller and riper than Diatom, with alcohol up to about 14%." }
+      ],
+      "Argiolas Costamolino": [
+        { name: "Sella & Mosca La Cala Vermentino", meta: "Alghero, Sardinia · Vermentino", why: "Cool-fermented in steel at 18°C from vines in salt-laden mistral winds. Crisp and saline, usually 12.5–13% ABV." },
+        { name: "Tablas Creek Vermentino", meta: "Paso Robles, California · Vermentino", why: "Organic estate fruit fermented in steel. Grapefruit pith, sea spray and a briny, mineral finish, 12–13% ABV." }
+      ],
+      "Gramona Gessamí": [
+        { name: "Torres Viña Esmeralda", meta: "Penedès, Spain · Moscatel, Gewürztraminer", why: "Same region and a similar idea: Moscatel with a little Gewürztraminer, steel, no oak, only about 11.5% ABV. Lychee, rose and honey." },
+        { name: "Pascal Jolivet Attitude Sauvignon Blanc", meta: "Loire Valley, France · Sauvignon Blanc", why: "Steel-fermented and aged five months on fine lees. Floral, dry and mineral, a lifted Sauvignon like the one in Gessamí." }
+      ],
+      "Illahe Viognier": [
+        { name: "Yalumba Y Series Viognier", meta: "South Australia · Viognier", why: "Wild-yeast fermentation and three months on lees. Stone fruit, honeysuckle and white flowers, about 13.5% ABV, and widely available." },
+        { name: "Montalbera Calypsos Viognier", meta: "Piemonte, Italy · Viognier", why: "A cooler-region Viognier, less showy than most: fresh citrus, pale stone fruit and florals. Close in spirit to your La Miraja Alterego." }
+      ],
+      "La Miraja Cuore di Luna": [
+        { name: "Alois Lageder Chardonnay", meta: "Alto Adige, Italy · Chardonnay", why: "Alpine Chardonnay fermented and aged in steel on its lees, with no malolactic in the sheet I found. Bright apple and tropical fruit with real minerality." },
+        { name: "Elena Walch Chardonnay", meta: "Alto Adige, Italy · Chardonnay", why: "Steel-fermented on limestone soils, several months on lees. The 2023 sheet lists 13% ABV and acidity of 6.4 g/L, much like Cuore di Luna's 6 g/L." }
+      ],
+      "Micro-Cosme Sauvignon-Viognier": [
+        { name: "Duo des Mers Sauvignon Blanc-Viognier", meta: "Vin de France · Sauvignon Blanc, Viognier", why: "The same pairing. Roughly 60% Sauvignon and 40% Viognier in a recent vintage, with the Viognier adding apricot and peach texture. Around 12.5% ABV." },
+        { name: "Les Fabre de la Fontaine Sauvignon Blanc & Viognier", meta: "Pays d'Oc, France · Sauvignon Blanc, Viognier", why: "Another Sauvignon-Viognier blend, 12% ABV and under screwcap. Gooseberry freshness with stone-fruit density." }
+      ],
+      "Uni Fiano": [
+        { name: "Terredora Fiano di Avellino", meta: "Campania, Italy · Fiano", why: "The Fiano heartland, from the producer of your Falanghina. About four months in steel, 13–13.5% ABV, acidity of 5.4–6 g/L. Pear, flowers and a hazelnut note." },
+        { name: "Feudi di San Gregorio Fiano di Avellino", meta: "Campania, Italy · Fiano", why: "Steel-aged, 13% ABV. Chamomile, yellow peach and honeysuckle over a wet-stone finish. Easy to find." }
+      ],
+      "Alice Verdeca": [
+        { name: "Produttori di Manduria Sarda Verdeca", meta: "Salento, Puglia · Verdeca", why: "The same co-op and grape in another bottling. A retailer describes zesty flavors with gorgeous salinity and a fresh finish." },
+        { name: "Tiberio Pecorino", meta: "Abruzzo, Italy · Pecorino", why: "Early-picked, steel-fermented with native yeast, about 13.5% ABV. Citrus, herbs and white fruit with high acidity. Abruzzo is home to your Cirelli Trebbiano." }
+      ]
+    };
+    const suggGroups = WINES.filter((w) => w.r === "loved" && SUGG[w.name]).map((w) => ({ from: w.name, picks: SUGG[w.name] }));
+
+    const laneOpen = laneSel !== "all" && !!lanes[laneSel];
+    const laneList = laneOpen ? pool.filter((w) => w.lane === laneSel) : [];
+    const laneWines = laneList.map((w) => ({
+      name: w.name,
+      place: w.place,
+      badgeLabel: w.r === "loved" ? "Loved" : "Liked",
+      badgeStyle:
+        "flex:none;font-size:12px;line-height:16px;letter-spacing:0.4px;font-weight:500;padding:4px 10px;border-radius:8px;" +
+        (w.r === "loved"
+          ? "background:" + lt(accent) + ";color:#fff;border:1px solid " + lt(accent)
+          : "background:transparent;color:" + INK + ";border:1px solid #9D8F91")
+    }));
+
+    const FACTORS = [
+      { id: "steel", label: "Steel, concrete or neutral vessel", pts: 2 },
+      { id: "lees", label: "Lees contact", pts: 1 },
+      { id: "abvLow", label: "Alcohol 13.5% or lower", pts: 1 },
+      { id: "acid", label: "Acidity around 5.5 g/L or higher", pts: 1 },
+      { id: "aroma", label: "Aromatic lift, not sweet", pts: 1 },
+      { id: "oak", label: "Heavy new oak with full malolactic", pts: -2 },
+      { id: "abvHigh", label: "Alcohol above 14.5%", pts: -1 }
+    ];
+
+    let score = 0;
+    const factors = FACTORS.map((f) => {
+      const on = !!picks[f.id];
+      if (on) score += f.pts;
+      const neg = f.pts < 0;
+      const hue = lt(neg ? "#B3261E" : accent);
+      return {
+        label: f.label,
+        pts: (f.pts > 0 ? "+" : "−") + Math.abs(f.pts),
+        on: on,
+        style:
+          "display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:52px;padding:0 18px;border-radius:12px;cursor:pointer;font:500 15px Roboto,Inter,system-ui,sans-serif;color:" +
+          INK + ";background:" + (on ? "#F4E4E6" : "transparent") + ";border:1px solid " + (on ? hue : LINE),
+        boxStyle:
+          "flex:none;width:18px;height:18px;border-radius:5px;box-sizing:border-box;border:2px solid " +
+          hue + ";background:" + (on ? hue : "transparent"),
+        toggle: () => this.setState({ picks: { ...picks, [f.id]: !picks[f.id] } })
+      };
+    });
+
+    let verdict = "Probably not";
+    let note = "Few of the traits that run through your loved wines. Worth a taste only if the price or story appeals.";
+    if (score >= 5) {
+      verdict = "Strong match";
+      note = "This reads like your loved wines: tense, fresh and restrained.";
+    } else if (score >= 3) {
+      verdict = "Likely";
+      note = "Several of your signature traits are present. A good bet.";
+    } else if (score >= 1) {
+      verdict = "Maybe";
+      note = "Some overlap with your taste, but not the core of it.";
+    }
+    const pct = Math.max(0, Math.min(100, Math.round(((score + 3) / 9) * 100)));
+
+    return {
+      accent: accent,
+      summary: { total: WINES.length, loved: loved, liked: liked, disliked: dislikedN },
+      dislikedCards: dislikedCards,
+      noDisliked: dislikedCards.length === 0,
+      laneCols: laneCols,
+      ratingSeg: ratingSeg,
+      showingText: showingText,
+      canExpand: canExpand,
+      canCollapse: canCollapse,
+      moreLabel: "Show all " + cardsAll.length + " wines ▾",
+      expandAll: () => this.setState({ showAll: true }),
+      collapseAll: () => this.setState({ showAll: false }),
+      scorerIntro: scorerIntro,
+      histOpen: histOpen,
+      histChev: histOpen ? "Hide ▴" : "Show ▾",
+      histToggle: () => this.setState({ histOpen: !histOpen }),
+      cards: cards,
+      noCards: cards.length === 0 && ratingSel !== "disliked" && !noRedsYet,
+      colorChips: colorChips,
+      noRedsYet: noRedsYet,
+      showDisliked: ratingSel === "disliked",
+      laneOpen: laneOpen,
+      suggGroups: suggGroups,
+      noSugg: suggGroups.length === 0,
+      laneWines: laneWines,
+      laneTitle: laneOpen ? lanes[laneSel].name : "",
+      laneCount: laneList.length + (laneList.length === 1 ? " wine" : " wines"),
+      factors: factors,
+      scoreText: (score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score),
+      verdict: verdict,
+      note: note,
+      meterStyle: "height:100%;border-radius:5px;background:#955868;width:" + pct + "%"
+    };
+  }
+}
+
+
+const __root = document.getElementById("app");
+const __tpl = document.getElementById("tpl");
+const __app = new Component(__root, __tpl);
+__app._render();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+</script>
+</body>
+</html>
